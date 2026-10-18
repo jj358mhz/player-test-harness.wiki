@@ -20,6 +20,8 @@ When `#UPLYNK-MEDIA0` isn't available (DASH), the player derives the same profil
 - **SCTE-35** arrives in ID3 `PRIV` frames (payload starts `0xFC`) or `#EXT-X-DATERANGE SCTE35-OUT/IN/CMD`.
 
 ## Keys and tokens
+- **DASH is always CENC**, even without Studio DRM: the MPD carries Widevine/PlayReady `ContentProtection` with the license URL in `<ms:laurl licenseUrl="…">`. Shaka uses it automatically; the harness hands it to dash.js.
+- A browser may use a signed DASH URL **once**; a second fetch gets `403 DRM sig reuse rejected`. Re-sign rather than replaying.
 - AES-128 key URIs include the ray (`r=a`…); the same key serves every ray, so the player ignores `r=` when counting keys.
 - Signed URLs carry `sig=` and session URLs `pbs=`; the player hides both whenever it shows a manifest.
 

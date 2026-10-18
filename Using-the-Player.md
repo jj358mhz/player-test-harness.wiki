@@ -4,14 +4,24 @@
 | Control | Notes |
 |---|---|
 | **Channel or URL** | A synced channel (★ = pinned), or **Paste a URL…** for anything else. A pasted `.mpd` switches to DASH. |
-| **Format** | HLS or DASH. DASH uses Shaka Player. |
-| **Player engine** | hls.js or Shaka Player, any version (see below). |
-| **DRM** | None, Widevine (DASH), PlayReady (DASH). Choosing a DRM switches to DASH + Shaka and signs a Preplay session. Set to Widevine automatically for 🔒 DRM channels outside Safari. FairPlay is coming. |
+| **Format** | HLS or DASH. Changing it keeps the engine if it plays that format (DASH: Shaka or dash.js; HLS: hls.js, Shaka or Native), otherwise switches to one that does. |
+| **Player engine** | hls.js, Shaka Player or dash.js, any version (see below), or **Native** (the browser's own HLS player; listed only where the browser plays HLS itself, i.e. Safari). |
+| **DRM** | None, Widevine (DASH), PlayReady (DASH). Choosing a DRM switches to DASH and signs a Preplay session; it uses dash.js if that's the selected engine, otherwise Shaka. Set to Widevine automatically for 🔒 DRM channels outside Safari. FairPlay is coming. |
 
 The address bar keeps `?channel=<id>` or `?src=<url>`, so reloading the page reloads the stream. Tabs can be deep-linked with `#latency`, `#abr`, `#keys`, `#meta`, `#tracks`, `#manifest`, `#network`, `#log`.
 
 ### Engine versions
-For hls.js and Shaka the menu offers the **latest patch of the last three minor versions** from npm (refreshed daily), plus **custom version…** for any exact release. Engines load from jsDelivr. The defaults are pinned in the code and kept current by Dependabot.
+For hls.js, Shaka and dash.js the menu offers the **latest patch of the last three minor versions** from npm (refreshed daily), plus **custom version…** for any exact release. Engines load from jsDelivr. The defaults are pinned in the code and kept current by Dependabot. dash.js needs 5.0 or later.
+
+### Engines compared
+| Engine | Formats | Notes |
+|---|---|---|
+| hls.js | HLS | The default for HLS. Full request, latency and ID3/SCTE-35 detail. |
+| Shaka | HLS, DASH | The default for DASH and DRM. |
+| dash.js | DASH | Same panels as Shaka: ray ladder and switches, PDT latency, drift against its target delay, waterfall, license timing and key status. Uses the Widevine license URL in the MPD (`ms:laurl`) when no DRM is chosen. |
+| Native | HLS | `video.src`, as Safari plays it. The ladder comes from the harness's own fetch of the master and the current ray is inferred from the picture size; latency from ID3 cues and the program date. Requests show only where the browser reports them (Resource Timing). The Log and the empty waterfall say what the browser hides. |
+
+A pasted DASH URL can be loaded only once per browser (see [[Troubleshooting]]); re-sign it before trying another engine. Synced channels are re-signed on every **Load**.
 
 ## Status chips
 Live/VOD, engine and version, DRM state (e.g. `Widevine · keys usable`), encryption (AES-128, rotating keys), codecs, rays, and time left on the playback token.
@@ -43,4 +53,4 @@ The last five minutes: latency (solid) and live-edge drift (dashed) on one secon
 Under the load bar: what this browser supports (checked live), what plays where, and how Uplynk maps onto it. See [[Browser Compatibility]].
 
 ## Console
-`playerEngine` in the browser console is the live engine, e.g. `playerEngine.drmState()` or, for Shaka, `playerEngine.player.getStats()`.
+`playerEngine` in the browser console is the live engine, e.g. `playerEngine.drmState()` or `playerEngine.player.getStats()` (Shaka) / `playerEngine.player.getDashMetrics()` (dash.js).

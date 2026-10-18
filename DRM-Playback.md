@@ -4,7 +4,7 @@
 A Studio DRM channel is delivered differently per format. **Plain signed HLS is FairPlay** (`METHOD=SAMPLE-AES`, `skd://…/fp-spc/` keys), which only Safari can decrypt. **DASH via Preplay** is **CENC**, decryptable with **Widevine** (`rmt=wv`) or **PlayReady** (`rmt=pr`); the license URL is the session's zone plus `/wv` or `/pr`.
 
 ## Playing a DRM channel in Chrome
-Channels known to be DRM show **🔒** in the player's channel picker (and a 🔒 DRM badge on the dashboard). Picking one in Chrome, Edge or Firefox selects **DRM → Widevine (DASH)** for you, which switches the format to DASH and the engine to Shaka. **Load** creates a Preplay session with `rmt=wv` and passes its license URL to Shaka. Picking a clear channel afterwards goes back to HLS and hls.js, unless you set the DRM menu yourself.
+Channels known to be DRM show **🔒** in the player's channel picker (and a 🔒 DRM badge on the dashboard). Picking one in Chrome, Edge or Firefox selects **DRM → Widevine (DASH)** for you, which switches the format to DASH and the engine to Shaka (or keeps dash.js if you picked it). **Load** creates a Preplay session with `rmt=wv` and passes its license URL to the engine. Picking a clear channel afterwards goes back to HLS and hls.js, unless you set the DRM menu yourself.
 
 A channel not yet known to be DRM is detected on its first play (its HLS media playlist carries FairPlay keys) and replayed as Widevine automatically, with a notice. For a **pasted** HLS URL the player can't re-sign, so it says the stream is FairPlay and offers **Play with Widevine (DASH)** and a **Why?** link to the compatibility panel.
 
