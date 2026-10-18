@@ -1,0 +1,28 @@
+# Uplynk Conventions
+
+What the harness relies on when reading Uplynk streams.
+
+## Rays (renditions)
+Uplynk names renditions by **ray letter**, `a` = lowest. The `rays=` playback parameter restricts a session to a set, e.g. `rays=fed`.
+
+| Where | How the ray shows up |
+|---|---|
+| HLS master | Each variant URI's basename: `…/channel/<id>/e.m3u8` (`ifo.m3u8` is the I-frame playlist) |
+| HLS master | `#UPLYNK-MEDIA0:<W>x<H>x<fps>,<profile-level>,<channels>x<rate>` before each variant, e.g. `1280x720x30,high-31,2x48000` |
+| DASH MPD | Video `Representation id` in upper case (`A`…`H`); audio is `m` |
+| Segment files | Start with the ray letter: `D00003391.m4f`, `F00003391.ts`; DASH audio is `TK_…`; FairPlay HLS segments are `FP_<RAY>…` |
+
+When `#UPLYNK-MEDIA0` isn't available (DASH), the player derives the same profile name from the codec (`avc1.64001f` → `high-31`).
+
+## Assets and ads
+- **HLS:** `#UPLYNK-SEGMENT: <asset id>,<segment number>,<kind>` before segments; `kind` is `segment` for content (ads are expected to be `ad`).
+- **DASH:** ads are separate **Periods** with `<AssetIdentifier schemeIdUri="urn:com:uplynk:ad-asset-id">`; `InbandEventStream com.uplynk.asset.metadata` carries asset metadata.
+- **SCTE-35** arrives in ID3 `PRIV` frames (payload starts `0xFC`) or `#EXT-X-DATERANGE SCTE35-OUT/IN/CMD`.
+
+## Keys and tokens
+- AES-128 key URIs include the ray (`r=a`…); the same key serves every ray, so the player ignores `r=` when counting keys.
+- Signed URLs carry `sig=` and session URLs `pbs=`; the player hides both whenever it shows a manifest.
+
+## APIs
+- `GET /api/v4/channels` returns at most **40 items per page**; walk `page=1…` until `total_items`.
+- Preplay v2: `/preplay/channel/<id>.json` and `/preplay/<id>.json` (not events); `manifest=` and `rmt=` are part of the signed query.

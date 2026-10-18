@@ -1,0 +1,54 @@
+# Deployment
+
+The harness is a single Docker container (Flask + gunicorn, SQLite in a volume). The frontend is built inside the image (Node 24 stage), so the host only needs Docker.
+
+## Run your own copy
+```bash
+git clone https://github.com/jj358mhz/player_test_harness.git
+cd player_test_harness
+cp .env.example .env      # set SECRET_KEY, FERNET_KEY, BOOTSTRAP_ADMIN_EMAIL / PASSWORD
+docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
+# → http://localhost:5051
+```
+
+Generate the secrets with Python's standard library if you like:
+```bash
+python3 -c 'import secrets;print(secrets.token_urlsafe(32))'                          # SECRET_KEY
+python3 -c 'import base64,os;print(base64.urlsafe_b64encode(os.urandom(32)).decode())' # FERNET_KEY
+```
+**Back up `FERNET_KEY`.** Without it the stored Uplynk keys can't be decrypted.
+
+## Environment
+| Variable | Purpose |
+|---|---|
+| `SECRET_KEY` | Signs session cookies |
+| `FERNET_KEY` | Encrypts Uplynk credentials at rest |
+| `BOOTSTRAP_ADMIN_EMAIL` / `PASSWORD` | First admin, created only while there are no users |
+| `UPLYNK_API_BASE`, `UPLYNK_CONTENT_BASE` | API and playback hosts (defaults are Uplynk's) |
+| `PLAYBACK_TOKEN_TTL` | Default token lifetime, seconds (3600) |
+| `LOG_LEVEL`, `GUNICORN_WORKERS` | Logging and worker count |
+
+## Behind a reverse proxy (HTTPS)
+DRM needs HTTPS. The production setup uses Caddy on a shared Docker network, reaching the container by name:
+```caddy
+player.example.com {
+    tls { dns cloudflare {env.CLOUDFLARE_API_TOKEN} }
+    reverse_proxy player-test-harness:5000
+}
+```
+For a LAN/VPN-only host behind Pi-hole or another DNS that intercepts port 53, Caddy's own DNS-01 propagation check can read stale answers and time out. `propagation_timeout -1` (not `0`, which means "default") disables it and relies on `propagation_delay`.
+
+## Continuous deployment
+- **CI** (`.github/workflows/ci.yml`) on every PR: ruff + pytest, Biome + tsc + Vitest + Vite build, and a Docker image build.
+- **Deploy** (`deploy.yml`) on pushes to `main` and `v*` tags: SSH to the host, `git pull`, `docker compose up -d --build`, prune old images. Runs one at a time. Needs repo secrets `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY`.
+- **Dependabot** opens weekly npm PRs (player engines grouped separately) and monthly GitHub Actions PRs.
+
+## Releases
+Every change bumps the version (`pyproject.toml`) and adds a `CHANGELOG.md` section. After merging, the merge commit is tagged `vX.Y.Z` and a GitHub release is published from that section; the tag deploy makes the header show the clean version.
+
+## Operations
+```bash
+docker exec player-test-harness flask --app app sync-channels           # sync all accounts
+docker exec -it player-test-harness flask --app app set-password EMAIL  # reset a password
+docker logs player-test-harness --tail 50
+```
