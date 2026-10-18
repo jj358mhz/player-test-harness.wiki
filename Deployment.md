@@ -26,6 +26,8 @@ python3 -c 'import base64,os;print(base64.urlsafe_b64encode(os.urandom(32)).deco
 | `BOOTSTRAP_ADMIN_EMAIL` / `PASSWORD` | First admin, created only while there are no users |
 | `UPLYNK_API_BASE`, `UPLYNK_CONTENT_BASE` | API and playback hosts (defaults are Uplynk's) |
 | `PLAYBACK_TOKEN_TTL` | Default token lifetime, seconds (3600) |
+| `SESSION_RETENTION_DAYS` | Days to keep recorded sessions (30; `0` = until deleted) |
+| `MAX_RECORDING_BYTES` | Largest recording accepted (8 MiB) |
 | `LOG_LEVEL`, `GUNICORN_WORKERS` | Logging and worker count |
 
 ## Behind a reverse proxy (HTTPS)
@@ -50,6 +52,7 @@ Every change bumps the version (`pyproject.toml`) and adds a `CHANGELOG.md` sect
 ```bash
 docker exec player-test-harness flask --app app sync-channels           # sync all accounts
 docker exec player-test-harness flask --app app check-encryption        # fill in 🔒 DRM badges
+docker exec player-test-harness flask --app app prune-sessions          # delete old recordings (saves prune too)
 docker exec -it player-test-harness flask --app app set-password EMAIL  # reset a password
 docker logs player-test-harness --tail 50
 ```

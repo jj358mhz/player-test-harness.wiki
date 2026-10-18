@@ -39,6 +39,23 @@ For hls.js, Shaka and dash.js the menu offers the **latest patch of the last thr
 
 A pasted DASH URL can be loaded only once per browser (see [[Troubleshooting]]); re-sign it before trying another engine. Synced channels are re-signed on every **Load**.
 
+## Recorded sessions
+**Save session** (next to Load) keeps what the current load measured and copies a link to it, e.g. `https://player.example.com/sessions/Ab12Cd34Ef56`. Use it to hand someone a problem you just saw.
+
+The recording page shows, over the **whole session** (not just five minutes):
+- summary tiles: average latency, drift, ray switches, rebuffers, errors, segments
+- latency and drift over time, with ray switches, key/license loads, SCTE-35, errors and ad breaks
+- latency stats per source (ID3, PDT, drift), the ray ladder
+- requests by kind (count, failed, average and p95 time, MB) and the last 400 requests
+- DRM: licenses, license server, robustness, key status
+- the log (filterable; ID3 entries left out), the source URL and the browser
+
+Buttons: **Open live** (synced channels: opens the same view in the player with a fresh signature), **Download JSON**, **Delete**. The **Sessions** page in the header lists every recording with its latency, rebuffers, errors and expiry.
+
+Nothing that could replay the stream is stored: signatures (`sig=`), session tokens (`pbs=`), the session part of Preplay play URLs and license URL queries are removed in the browser and again on the server. A pasted URL is saved without an **Open live** link.
+
+Recordings are kept for 30 days by default ([[Deployment]]: `SESSION_RETENTION_DAYS`).
+
 ## Status chips
 Live/VOD, engine and version, DRM state (e.g. `Widevine · keys usable`), encryption (AES-128, rotating keys), codecs, rays, and time left on the playback token.
 
