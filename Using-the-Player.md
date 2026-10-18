@@ -8,7 +8,23 @@
 | **Player engine** | hls.js, Shaka Player or dash.js, any version (see below), or **Native** (the browser's own HLS player; listed only where the browser plays HLS itself, i.e. Safari). |
 | **DRM** | None, Widevine (DASH), PlayReady (DASH). Choosing a DRM switches to DASH and signs a Preplay session; it uses dash.js if that's the selected engine, otherwise Shaka. Set to Widevine automatically for 🔒 DRM channels outside Safari. FairPlay is coming. |
 
-The address bar keeps `?channel=<id>` or `?src=<url>`, so reloading the page reloads the stream. Tabs can be deep-linked with `#latency`, `#abr`, `#keys`, `#meta`, `#tracks`, `#manifest`, `#network`, `#log`.
+### Deep links
+The address bar always describes what's playing and how, so reloading the page or sharing the link gives the same view. **Copy link** (next to Load) copies it.
+
+| Part | Values |
+|---|---|
+| Source | `channel=<id>` (a synced channel) or `src=<url>` (a pasted URL) |
+| `format=` | `dash` (HLS when absent) |
+| `engine=` | `hlsjs`, `shaka`, `dashjs` or `native`, optionally `@<version>`, e.g. `dashjs@5.2.1` |
+| `drm=` | `wv` or `pr` |
+| `rays=` | Ray letters to sign in, e.g. `fed` (synced channels only) |
+| Tab | `#latency`, `#abr`, `#keys`, `#meta`, `#tracks`, `#manifest`, `#network`, `#log` |
+
+Example: `https://player.example.com/player?channel=12&format=dash&engine=dashjs@5.2.1&drm=wv&rays=fed#keys`
+
+- Versions must be exact releases (`1.6.15`, `5.0.0-beta.2`); anything else falls back to the default. A version that isn't on the menu loads as a custom version.
+- For 🔒 DRM channels the player picks Widevine itself, so `drm=` is only written when you chose it.
+- A `src=` link carries the signed URL: it stops working when the token expires, and a DASH URL works once per browser (see [[Troubleshooting]]).
 
 ### Engine versions
 For hls.js, Shaka and dash.js the menu offers the **latest patch of the last three minor versions** from npm (refreshed daily), plus **custom version…** for any exact release. Engines load from jsDelivr. The defaults are pinned in the code and kept current by Dependabot. dash.js needs 5.0 or later.
