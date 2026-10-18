@@ -25,6 +25,13 @@ When `#UPLYNK-MEDIA0` isn't available (DASH), the player derives the same profil
 - AES-128 key URIs include the ray (`r=a`…); the same key serves every ray, so the player ignores `r=` when counting keys.
 - Signed URLs carry `sig=` and session URLs `pbs=`; the player hides both whenever it shows a manifest.
 
+## Clocks and delay
+- `delay=<seconds>` (signed) sets how far behind live playback runs; the default (-1) is the channel's latency profile, 60 s unless set. It moves HLS and DASH alike.
+- HLS masters carry `#EXT-X-START:TIME-OFFSET=0`: start at the oldest segment.
+- Default HLS program dates are per session. `pdts=latency` (signed; Preplay accepts it too) stamps encoder time. `pdts=slicer` is anchored to the slicer session's start and is hours off.
+- A live MPD's `availabilityStartTime` is chosen so the newest segment ends at about now; it's the same for every URL of a channel and delay, and ignores `pdts`.
+- DASH `$Number$` is the HLS slice number (hex in `#UPLYNK-SEGMENT: <asset>,<slice>,<kind>`) within the Period whose `AssetIdentifier` is that asset.
+
 ## APIs
 - `GET /api/v4/channels` returns at most **40 items per page**; walk `page=1…` until `total_items`.
 - Preplay v2: `/preplay/channel/<id>.json` and `/preplay/<id>.json` (not events); `manifest=` and `rmt=` are part of the signed query.

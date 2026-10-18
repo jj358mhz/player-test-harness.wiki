@@ -18,6 +18,7 @@ The address bar always describes what's playing and how, so reloading the page o
 | `engine=` | `hlsjs`, `shaka`, `dashjs` or `native`, optionally `@<version>`, e.g. `dashjs@5.2.1` |
 | `drm=` | `wv` or `pr` |
 | `rays=` | Ray letters to sign in, e.g. `fed` (synced channels only) |
+| `delay=` | Uplynk `delay=` seconds to sign in, e.g. `20` (synced channels only; see [[Latency and Drift]]) |
 | Tab | `#latency`, `#abr`, `#keys`, `#meta`, `#tracks`, `#manifest`, `#network`, `#log` |
 
 Example: `https://player.example.com/player?channel=12&format=dash&engine=dashjs@5.2.1&drm=wv&rays=fed#keys`
