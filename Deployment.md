@@ -49,6 +49,7 @@ Every change bumps the version (`pyproject.toml`) and adds a `CHANGELOG.md` sect
 ## Operations
 ```bash
 docker exec player-test-harness flask --app app sync-channels           # sync all accounts
+docker exec player-test-harness flask --app app check-encryption        # fill in 🔒 DRM badges
 docker exec -it player-test-harness flask --app app set-password EMAIL  # reset a password
 docker logs player-test-harness --tail 50
 ```

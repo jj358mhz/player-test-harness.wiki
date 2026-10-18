@@ -6,7 +6,7 @@
 | **Channel or URL** | A synced channel (★ = pinned), or **Paste a URL…** for anything else. A pasted `.mpd` switches to DASH. |
 | **Format** | HLS or DASH. DASH uses Shaka Player. |
 | **Player engine** | hls.js or Shaka Player, any version (see below). |
-| **DRM** | None, Widevine (DASH), PlayReady (DASH). Choosing a DRM switches to DASH + Shaka and signs a Preplay session. FairPlay is coming. |
+| **DRM** | None, Widevine (DASH), PlayReady (DASH). Choosing a DRM switches to DASH + Shaka and signs a Preplay session. Set to Widevine automatically for 🔒 DRM channels outside Safari. FairPlay is coming. |
 
 The address bar keeps `?channel=<id>` or `?src=<url>`, so reloading the page reloads the stream. Tabs can be deep-linked with `#latency`, `#abr`, `#keys`, `#meta`, `#tracks`, `#manifest`, `#network`, `#log`.
 

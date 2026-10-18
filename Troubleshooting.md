@@ -3,7 +3,7 @@
 | Symptom | Cause / fix |
 |---|---|
 | **Copy DASH** shows `Non dash asset <id>` | The content playing has no DASH packaging. Use HLS, or a channel/asset packaged for DASH. Studio DRM channels do have DASH (via Preplay). |
-| Chrome: "This stream uses FairPlay DRM…" | Studio DRM over HLS is Safari-only. Click **Play with Widevine (DASH)**. |
+| Chrome: "This stream uses FairPlay DRM…" | Studio DRM over HLS is Safari-only. Click **Play with Widevine (DASH)**. Synced channels switch to Widevine automatically once they're known to be DRM. |
 | DRM channel stuck on "waiting for license" | Check the DRM & keys tab and Log for a license error; make sure the page is on HTTPS. |
 | Key status `output-restricted` | HDCP/output protection: external monitor, screen capture or a VM. |
 | Sync shows fewer channels than Uplynk | Fixed in 3.1.1 (40-per-page limit). Upgrade and sync again. |
