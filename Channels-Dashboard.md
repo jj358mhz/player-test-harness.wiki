@@ -3,13 +3,19 @@
 The home page lists every active channel, grouped by Uplynk account.
 
 ## Finding channels
-- **Filter** box: matches name, channel ID, external ID and slicer ID. Type `drm` to list only Studio DRM channels.
+- **Filter** box: matches name, channel ID, external ID and slicer ID. Type `drm` to list only Studio DRM channels. `/?q=<text>` opens the dashboard already filtered.
 - **Account chips** under the title jump to an account (opening it if collapsed) and highlight the account you're scrolled to.
 - **Collapse all / Expand all**, or click an account heading. Collapsed accounts are remembered in your browser.
 - **☆ / ★** pins a channel to the top of its account.
 
 ## Each channel tile
-- Thumbnail, name (wraps to two lines; hover for the full name), and full-width **ID / Ext / Slicer** rows (hover for the full value).
+- Thumbnail, name (wraps to two lines; hover for the full name), and full-width **ID / Ext / Slicer** rows (hover for the full value). With `CSL_BASE_URL` set, the slicer is a link to its card in csl-slicer-console.
+
+### From the slicer console
+csl-slicer-console (v1.16.0+, with `PLAYER_BASE_URL` set) puts a **▶ Player** link on each slicer card, to `https://player.example.com/channels/by-slicer/<slicer>`:
+- One channel uses the slicer → the player opens on it.
+- Several → this dashboard, filtered to them.
+- None → this dashboard with a note (sync the account first).
 - **🔒 DRM** badge under the name for Studio DRM channels; their button reads **▶ Play DRM** and opens the player set to Widevine (DASH) in Chrome. See [[DRM Playback]].
 - **▶ Play HLS** opens the player on that channel.
 - **Copy HLS / Copy DASH** sign a URL and copy it. If Uplynk refuses it (e.g. `Non dash asset`), the button shows `Copied ⚠` and a banner gives the reason.

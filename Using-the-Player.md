@@ -19,6 +19,7 @@ The address bar always describes what's playing and how, so reloading the page o
 | `drm=` | `wv` or `pr` |
 | `rays=` | Ray letters to sign in, e.g. `fed` (synced channels only) |
 | `delay=` | Uplynk `delay=` seconds to sign in, e.g. `20` (synced channels only; see [[Latency and Drift]]) |
+| `cmcd=1` | Send CMCD with every request (see below) |
 | Tab | `#latency`, `#abr`, `#keys`, `#meta`, `#tracks`, `#manifest`, `#network`, `#log` |
 
 Example: `https://player.example.com/player?channel=12&format=dash&engine=dashjs@5.2.1&drm=wv&rays=fed#keys`
@@ -39,6 +40,13 @@ For hls.js, Shaka and dash.js the menu offers the **latest patch of the last thr
 | Native | HLS | `video.src`, as Safari plays it. The ladder comes from the harness's own fetch of the master and the current ray is inferred from the picture size; latency from ID3 cues and the program date. Requests show only where the browser reports them (Resource Timing). The Log and the empty waterfall say what the browser hides. |
 
 A pasted DASH URL can be loaded only once per browser (see [[Troubleshooting]]); re-sign it before trying another engine. Synced channels are re-signed on every **Load**.
+
+### CMCD
+Tick **CMCD** in the load bar (or add `cmcd=1` to a link) and hls.js, Shaka and dash.js add a `CMCD=` query param to every request: object type, bitrate, buffer length, measured throughput, a session id and a content id (CTA-5004). Find the session id in the Network tab (or the recording) and search CDN logs for it.
+- A new session id each load; the content id is the Uplynk channel id (a pasted URL's manifest name).
+- Query mode only: Uplynk's hosts don't allow CMCD headers in CORS preflights, so header mode would stop playback.
+- The native engine (Safari) can't send CMCD.
+- A **CMCD** chip shows it's on. With `CSL_BASE_URL` set there's also a chip linking to the channel's slicer in csl-slicer-console.
 
 ## Recorded sessions
 **Save session** (next to Load) keeps what the current load measured and copies a link to it, e.g. `https://player.example.com/sessions/Ab12Cd34Ef56`. Use it to hand someone a problem you just saw.
@@ -105,7 +113,7 @@ The last five minutes: latency (solid) and live-edge drift (dashed) on one secon
 - **Metadata** — ID3 frames, decoded **SCTE-35** (command, event ID, durations, segmentation type, UPID), DASH `emsg`, the Uplynk asset playing and whether it's an ad.
 - **Tracks** — audio tracks, captions/subtitles including CEA-608 with live cue text, and an **audio level meter** (L/R dBFS; logs silence over 5 s).
 - **Manifest** — HLS: master and current media playlist with target duration, window, sequence range, container. DASH: the MPD with max segment duration, time-shift window, update period, periods (ads counted) and availability start. Signatures are hidden.
-- **Network** — segment stats and a **waterfall** of the last 30 seconds (manifests, playlists, init/media segments, keys, licenses); slow segments orange, failures red.
+- **Network** — segment stats and a **waterfall** of the last 30 seconds (manifests, playlists, init/media segments, keys, licenses); slow segments orange, failures red. With CMCD on: the session and content ids, how many requests carried CMCD and the last one decoded.
 - **Log** — everything above in one stream.
 
 ## Compatibility panel

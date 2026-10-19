@@ -27,6 +27,7 @@ python3 -c 'import base64,os;print(base64.urlsafe_b64encode(os.urandom(32)).deco
 | `UPLYNK_API_BASE`, `UPLYNK_CONTENT_BASE` | API and playback hosts (defaults are Uplynk's) |
 | `PLAYBACK_TOKEN_TTL` | Default token lifetime, seconds (3600) |
 | `SESSION_RETENTION_DAYS` | Days to keep recorded sessions (30; `0` = until deleted) |
+| `CSL_BASE_URL` | csl-slicer-console URL, e.g. `https://csl.example.com`; turns slicer IDs into links (optional). Set the console's `PLAYER_BASE_URL` for links back. |
 | `MAX_RECORDING_BYTES` | Largest recording accepted (8 MiB) |
 | `LOG_LEVEL`, `GUNICORN_WORKERS` | Logging and worker count |
 
