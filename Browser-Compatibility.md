@@ -15,4 +15,4 @@ The player's **Compatibility** panel checks your browser live (HTTPS, Media Sour
 - Uplynk DASH is always **CENC** (Widevine/PlayReady), even on channels without Studio DRM, so DASH needs EME too.
 - DRM (EME) only works on **HTTPS** or `localhost`.
 - Software Widevine (L3) is often limited to lower resolutions by DRM policies; L1 needs supported hardware.
-- In this harness, FairPlay playback (Safari) isn't built yet — see [[DRM Playback]].
+- In this harness, FairPlay plays in Safari with **DRM → FairPlay** (Native engine) — see [[DRM Playback]].

@@ -5,6 +5,7 @@
 | **Copy DASH** shows `Non dash asset <id>` | The content playing has no DASH packaging. Use HLS, or a channel/asset packaged for DASH. Studio DRM channels do have DASH (via Preplay). |
 | Chrome: "This stream uses FairPlay DRM…" | Studio DRM over HLS is Safari-only. Click **Play with Widevine (DASH)**. Synced channels switch to Widevine automatically once they're known to be DRM. |
 | DASH: `403 DRM sig reuse rejected` | Uplynk lets a browser use a signed DASH URL once. Synced channels are re-signed on every **Load**; for a pasted URL, sign a fresh one ([[Signing and Preplay]]). Server-side fetches (the probe, curl) don't use it up. |
+| Safari: "FairPlay certificate request failed" or "license request failed" | The Log has the HTTP status. *blocked by CORS?* means the host refused the page's request; an HTTP 4xx from the key server usually means an expired token (reload) or Studio DRM/FairPlay not enabled for the channel. |
 | Native: `MEDIA_ERR_SRC_NOT_SUPPORTED` | The browser has no real native HLS (Chrome can claim "maybe" and still refuse). Use hls.js, or Safari for Native. |
 | dash.js: "No license server URL" / stuck loading | Uplynk DASH is CENC; the player takes the license URL from the MPD's `ms:laurl`. If the MPD has none, choose **DRM → Widevine** so Preplay supplies one. |
 | DRM channel stuck on "waiting for license" | Check the DRM & keys tab and Log for a license error; make sure the page is on HTTPS. |

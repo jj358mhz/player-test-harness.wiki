@@ -6,7 +6,7 @@
 | **Channel or URL** | A synced channel (★ = pinned), or **Paste a URL…** for anything else. A pasted `.mpd` switches to DASH. |
 | **Format** | HLS or DASH. Changing it keeps the engine if it plays that format (DASH: Shaka or dash.js; HLS: hls.js, Shaka or Native), otherwise switches to one that does. |
 | **Player engine** | hls.js, Shaka Player or dash.js, any version (see below), or **Native** (the browser's own HLS player; listed only where the browser plays HLS itself, i.e. Safari). |
-| **DRM** | None, Widevine (DASH), PlayReady (DASH). Choosing a DRM switches to DASH and signs a Preplay session; it uses dash.js if that's the selected engine, otherwise Shaka. Set to Widevine automatically for 🔒 DRM channels outside Safari. FairPlay is coming. |
+| **DRM** | None, Widevine (DASH), PlayReady (DASH), FairPlay (HLS, Safari). Choosing Widevine or PlayReady switches to DASH and signs a Preplay session; it uses dash.js if that's the selected engine, otherwise Shaka. FairPlay switches to HLS and the Native engine. 🔒 DRM channels get FairPlay automatically in Safari and Widevine elsewhere. |
 
 ### Deep links
 The address bar always describes what's playing and how, so reloading the page or sharing the link gives the same view. **Copy link** (next to Load) copies it.
