@@ -113,7 +113,7 @@ The last five minutes: latency (solid) and live-edge drift (dashed) on one secon
 - **Metadata** — ID3 frames, decoded **SCTE-35** (command, event ID, durations, segmentation type, UPID), DASH `emsg`, the Uplynk asset playing and whether it's an ad.
 - **Tracks** — audio tracks, captions/subtitles including CEA-608 with live cue text, and an **audio level meter** (L/R dBFS; logs silence over 5 s).
 - **Manifest** — HLS: master and current media playlist with target duration, window, sequence range, container. DASH: the MPD with max segment duration, time-shift window, update period, periods (ads counted) and availability start. Signatures are hidden.
-- **Network** — segment stats and a **waterfall** of the last 30 seconds (manifests, playlists, init/media segments, keys, licenses); slow segments orange, failures red. With CMCD on: the session and content ids, how many requests carried CMCD and the last one decoded.
+- **Network** — segment stats and a **waterfall** of the last 30 seconds (manifests, playlists, init/media segments, keys, licenses); slow segments orange, failures red. With CMCD on: the session and content ids, how many requests carried CMCD and the last one decoded. **Click a request** for its detail: URL (tokens redacted), host, status, size, total time, first byte vs download (split bar), throughput, a segment's media duration and the share of it the load took, protocol and the CMCD it sent. The list holds still while the pointer is over it. First byte comes from hls.js and dash.js only: Shaka and native don't report it, and Uplynk's hosts send no `Timing-Allow-Origin`. Cache hit/miss isn't available (the CDN doesn't expose `X-Cache` to pages).
 - **Log** — everything above in one stream.
 
 ## Compatibility panel
