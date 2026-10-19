@@ -57,6 +57,31 @@ Nothing that could replay the stream is stored: signatures (`sig=`), session tok
 
 Recordings are kept for 30 days by default ([[Deployment]]: `SESSION_RETENTION_DAYS`).
 
+## Side-by-side compare
+**Compare** in the nav (`/compare`) puts two players next to each other. Pick a **Channel** and a **Compare** preset, then **Load both**:
+
+| Preset | A | B |
+|---|---|---|
+| HLS vs DASH | hls.js | Shaka, DASH |
+| hls.js vs Shaka | hls.js | Shaka, HLS |
+| Shaka vs dash.js | Shaka, DASH | dash.js, DASH |
+| Default vs 20 s delay | hls.js | hls.js, `delay=20` |
+
+Each pane is the full player with its own load bar, so you can also change the engine version, DRM, rays, delay or paste a URL in either one.
+
+The table at the top updates every second and shows both panes plus **B − A**:
+- latency (now, average, min/max) and which clock it's on
+- live-edge drift and buffer
+- ray and bitrate, and the bandwidth estimate
+- **startup** (engine load to first frame)
+- rebuffers, errors, ray switches and segment time
+
+The chart beside it draws both latency lines on one axis. Synced channels are on the encoder clock in both formats (see [[Latency and Drift]]), so HLS and DASH numbers compare directly.
+
+- **Copy link** gives `https://player.example.com/compare?a=<player query>&b=<player query>`, where each side is a normal player deep link.
+- **Save both** saves each pane as a recorded session and copies both links.
+- Each pane signs its own URL: a DASH URL can only be fetched once per browser.
+
 ## Status chips
 Live/VOD, engine and version, DRM state (e.g. `Widevine · keys usable`), encryption (AES-128, rotating keys), codecs, rays, and time left on the playback token.
 
