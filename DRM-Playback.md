@@ -15,6 +15,8 @@ In Safari the same 🔒 channels select **DRM → FairPlay (HLS, Native)**, whic
 2. The player fetches the application certificate from Preplay's `fairplayCertificateURL`.
 3. For each `skd://` key URI, Safari produces a license request (SPC). The player posts it to the same URI over `https://` as `{"spc": "<base64>"}`; the key server answers `{"ckc": "<base64>"}`.
 
+Uplynk's FairPlay segments are MPEG-TS, which Safari decrypts only through its older WebKit EME (`com.apple.fps.1_0`); the player uses that for TS and standard EME for fMP4, and the tab's key system says which (**FairPlay (WebKit legacy EME)**).
+
 The certificate and license requests appear in the DRM & keys tab and the Network waterfall. Segment and key timing stay inside Safari, as with any Native playback; robustness doesn't apply to FairPlay. FairPlay needs a synced channel, because a pasted URL has no Preplay response and so no certificate URL. Picking another engine turns FairPlay off.
 
 Links can carry `drm=fps`; opened outside Safari, the player falls back to the channel's default (Widevine for DRM channels).
