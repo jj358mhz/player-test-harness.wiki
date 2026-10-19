@@ -51,5 +51,4 @@ Key statuses worth knowing:
 | 6014 | License expired |
 
 ## Not yet
-- **FairPlay in Safari** (v3.13.0) is built from Uplynk's docs and still being verified in Safari — issue #21.
 - **PlayReady** is wired but untested (Chrome has none; use Edge on Windows).
