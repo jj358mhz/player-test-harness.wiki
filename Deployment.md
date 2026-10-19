@@ -29,6 +29,8 @@ python3 -c 'import base64,os;print(base64.urlsafe_b64encode(os.urandom(32)).deco
 | `SESSION_RETENTION_DAYS` | Days to keep recorded sessions (30; `0` = until deleted) |
 | `CHANNEL_SYNC_INTERVAL` | Background channel sync in minutes (60; `0` = off) |
 | `CSL_BASE_URL` | csl-slicer-console URL, e.g. `https://csl.example.com`; turns slicer IDs into links (optional). Set the console's `PLAYER_BASE_URL` for links back. |
+| `CSL_API_TOKEN` | Shared secret for the console's settings API; the same value as the console's `PLAYER_API_TOKEN` (v1.17.0+). Turns on the **Slicer wallclock** row (optional). Generate with `python3 -c "import secrets; print(secrets.token_urlsafe(32))"`. |
+| `CSL_API_URL` | Where this container reaches the console (default `CSL_BASE_URL`). On a shared Docker network use the service name, e.g. `http://csl-slicer-console:5000`. |
 | `MAX_RECORDING_BYTES` | Largest recording accepted (8 MiB) |
 | `LOG_LEVEL`, `GUNICORN_WORKERS` | Logging and worker count |
 
