@@ -22,10 +22,7 @@ The channels API returns **at most 40 channels per request** (`page_size` above 
 ## Running sync
 - **UI:** Sync per account, or **⟳ Sync all** on the dashboard.
 - **CLI:** `docker exec player-test-harness flask --app app sync-channels [--account <id>]` (exits non-zero on failure).
-- **Schedule:** there's no built-in timer yet; use cron on the host, e.g.
-  ```cron
-  */30 * * * * docker exec player-test-harness flask --app app sync-channels >/dev/null 2>&1
-  ```
+- **Automatic:** every `CHANNEL_SYNC_INTERVAL` minutes (default 60; `0` turns it off). An account syncs when its last successful sync, from any of these, is older than the interval; a failed one is retried after 5 minutes. Activity gets an entry only when channels were added or removed or the sync failed ("Auto-sync: …"). The Uplynk Accounts page shows the interval. One app worker runs it; if that worker restarts, another takes over.
 
 ## Errors
 | Message | Meaning |

@@ -27,6 +27,7 @@ python3 -c 'import base64,os;print(base64.urlsafe_b64encode(os.urandom(32)).deco
 | `UPLYNK_API_BASE`, `UPLYNK_CONTENT_BASE` | API and playback hosts (defaults are Uplynk's) |
 | `PLAYBACK_TOKEN_TTL` | Default token lifetime, seconds (3600) |
 | `SESSION_RETENTION_DAYS` | Days to keep recorded sessions (30; `0` = until deleted) |
+| `CHANNEL_SYNC_INTERVAL` | Background channel sync in minutes (60; `0` = off) |
 | `CSL_BASE_URL` | csl-slicer-console URL, e.g. `https://csl.example.com`; turns slicer IDs into links (optional). Set the console's `PLAYER_BASE_URL` for links back. |
 | `MAX_RECORDING_BYTES` | Largest recording accepted (8 MiB) |
 | `LOG_LEVEL`, `GUNICORN_WORKERS` | Logging and worker count |
@@ -57,3 +58,5 @@ docker exec player-test-harness flask --app app prune-sessions          # delete
 docker exec -it player-test-harness flask --app app set-password EMAIL  # reset a password
 docker logs player-test-harness --tail 50
 ```
+
+> Settings reach the container only if `docker-compose.yml` lists them. Every setting on this page is listed (from v3.12.0; before that `SESSION_RETENTION_DAYS`, `MAX_RECORDING_BYTES` and `CSL_BASE_URL` were ignored). After editing `.env`, run `docker compose up -d` to apply it.
