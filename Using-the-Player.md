@@ -10,7 +10,7 @@
 | **DRM** | None, Widevine (DASH), PlayReady (DASH), FairPlay (HLS, Safari). Choosing Widevine or PlayReady switches to DASH and signs a Preplay session; it uses dash.js if that's the selected engine, otherwise Shaka. FairPlay switches to HLS and the Native engine. 🔒 DRM channels get FairPlay automatically in Safari and Widevine elsewhere. |
 
 ### Presets
-A preset is a named setup of format, engine and version, DRM, delay and CMCD, saved on the server so every browser sees the same list. Pick one in **Preset** and press **Load**; whatever the preset doesn't name goes back to the default (no DRM means the channel's own default). **Presets…** (next to Save session) opens a row to save the current settings under a name (saving the same name replaces it) or delete the chosen one.
+A preset is a named setup of format, engine and version, DRM, delay and CMCD, saved on the server so every browser sees the same list. Pick one in **Preset** and press **Load**; whatever the preset doesn't name goes back to the default (no DRM means the channel's own default). **Presets…** (in the row of buttons under the load bar, with Copy link and Save session) opens a row to save the current settings under a name (saving the same name replaces it) or delete the chosen one.
 
 - An engine's default version isn't pinned, so a preset follows the default when it's bumped; choose an exact version to pin it.
 - Changing a setting by hand clears the Preset menu, since the settings no longer match it.
