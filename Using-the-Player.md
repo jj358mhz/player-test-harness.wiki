@@ -3,18 +3,20 @@
 ## Load bar
 | Control | Notes |
 |---|---|
+| **Preset** | First in the bar. A saved setup (format, engine and version, DRM, delay, ads, CMCD) that sets the controls after it for the selected channel; press **Load** after. See *Presets* below. |
 | **Channel or URL** | A synced channel (★ = pinned), or **Paste a URL…** for anything else. A pasted `.mpd` switches to DASH. |
-| **Preset** | A saved setup (format, engine and version, DRM, delay, CMCD) applied to the selected channel; press **Load** after. See *Presets* below. |
 | **Format** | HLS or DASH. Changing it keeps the engine if it plays that format (DASH: Shaka or dash.js; HLS: hls.js, Shaka or Native), otherwise switches to one that does. |
 | **Player engine** | hls.js, Shaka Player or dash.js, any version (see below), or **Native** (the browser's own HLS player; listed only where the browser plays HLS itself, i.e. Safari). |
-| **Ads** | Server-side ad insertion: the ad configuration to sign as `ad=<name>`, from the channel's account's **Ad servers** list (see [[Uplynk Accounts and Channel Sync]]). **None** plays without ads. With one chosen, a box under it takes this load's own `ad.*` params (e.g. `ad.lib=KOR`), signed on top of the account's defaults. Disabled for pasted URLs and accounts with no names set up. |
+| **Ads** | Server-side ad insertion: the ad configuration to sign as `ad=<name>`, from the channel's account's **Ad servers** list (see [[Uplynk Accounts and Channel Sync]]). **None** plays without ads. With one chosen, **Ad params** (left of the second row) takes this load's own `ad.*` params (e.g. `ad.lib=KOR`), signed on top of the account's defaults. Disabled for pasted URLs and accounts with no names set up. |
 | **DRM** | None, Widevine (DASH), PlayReady (DASH), FairPlay (HLS, Safari). Choosing Widevine or PlayReady switches to DASH and signs a Preplay session; it uses dash.js if that's the selected engine, otherwise Shaka. FairPlay switches to HLS and the Native engine. 🔒 DRM channels get FairPlay automatically in Safari and Widevine elsewhere. |
 
 ### Presets
-A preset is a named setup of format, engine and version, DRM, delay and CMCD, saved on the server so every browser sees the same list. Pick one in **Preset** and press **Load**; whatever the preset doesn't name goes back to the default (no DRM means the channel's own default). **Presets…** (in the row of buttons under the load bar, with Copy link and Save session) opens a row to save the current settings under a name (saving the same name replaces it) or delete the chosen one.
+A preset is a named setup of format, engine and version, DRM, delay, ads and CMCD, saved on the server so every browser sees the same list. Pick one in **Preset** and press **Load**; whatever the preset doesn't name goes back to the default (no DRM means the channel's own default).
 
+- **Save as preset…** (second row, with Copy link and Save session) saves the current settings under a name; saving the same name replaces it.
+- The **Presets** page (site menu, `/presets`) lists every preset in plain words (`DASH · Shaka 5.3.0 · Widevine · delay 30 s`), and adds, edits, renames and deletes them. **Open in player** opens the player with one applied (`https://player.example.com/player?preset=<id>`).
 
-To save ad params with an ad server, choose it in **Ads**, type them joined with `&` in the box underneath (e.g. `ad.lib=KOR&ad.kv=genre:news&ad.breakend=chop`, up to 10 `ad.*` params), then **Presets…** → name → **Save preset**. Make one preset per variant (e.g. `fw2 KOR`, `fw2 JPN`).
+To save ad params with an ad server, choose it in **Ads**, type them joined with `&` in **Ad params** (e.g. `ad.lib=KOR&ad.kv=genre:news&ad.breakend=chop`, up to 10 `ad.*` params), then **Save as preset…** → name → **Save**; or fill in the same fields on the Presets page. Make one preset per variant (e.g. `fw2 KOR`, `fw2 JPN`).
 - An engine's default version isn't pinned, so a preset follows the default when it's bumped; choose an exact version to pin it.
 - Changing a setting by hand clears the Preset menu, since the settings no longer match it.
 - The source and rays aren't part of a preset.
