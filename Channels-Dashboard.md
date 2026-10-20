@@ -16,6 +16,8 @@ csl-slicer-console (v1.16.0+, with `PLAYER_BASE_URL` set) puts a **▶ Player** 
 - One channel uses the slicer → the player opens on it.
 - Several → this dashboard, filtered to them.
 - None → this dashboard with a note (sync the account first).
+
+With csl-slicer-console v1.18.0+ each slicer card also shows its channel's **health badge** (the worst, if the slicer feeds several channels), linking to the channel's health page here. The console reads it from `/api/health/slicers` with the token both apps share (`CSL_API_TOKEN` here, `PLAYER_API_TOKEN` there); set the console's `PLAYER_API_URL` to where it reaches this app (on the Pi: `http://player-test-harness:5000`).
 - **🔒 DRM** badge under the name for Studio DRM channels; their button reads **▶ Play DRM** and opens the player set to Widevine (DASH) in Chrome. See [[DRM Playback]].
 - **▶ Play HLS** opens the player on that channel.
 - **Copy HLS / Copy DASH** sign a URL and copy it. If Uplynk refuses it (e.g. `Non dash asset`), the button shows `Copied ⚠` and a banner gives the reason.
