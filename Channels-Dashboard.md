@@ -32,6 +32,8 @@ Every 10 minutes (`CHANNEL_HEALTH_INTERVAL`) the server fetches each active chan
 | 🔴 `✕ error` | Uplynk refused the playlist; hover for its reason (e.g. `HTTP 404`). |
 | ⚪ `● no dates` | The playlist has no program dates to measure against. |
 
+Under the IDs, a **sparkline** shows the live-edge age over the last 24 hours: a green line, amber and red dots for behind, stale and failed checks, dashed lines at 90 s and 5 minutes, and gaps where nothing was checked. A channel that needs attention says **since** when (your local time). Click the sparkline for the channel's **health page**: the last 24 hours and the whole kept history (`HEALTH_HISTORY_DAYS`, default 7) as larger charts, and every status change with how long it lasted.
+
 The header shows **⚠ N need attention** (click to filter to them) or **✓ all at the live edge**. **Check health** runs the check now. From the Pi:
 
 ```bash
