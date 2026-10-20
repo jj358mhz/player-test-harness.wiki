@@ -13,6 +13,8 @@
 ### Presets
 A preset is a named setup of format, engine and version, DRM, delay and CMCD, saved on the server so every browser sees the same list. Pick one in **Preset** and press **Load**; whatever the preset doesn't name goes back to the default (no DRM means the channel's own default). **Presets…** (in the row of buttons under the load bar, with Copy link and Save session) opens a row to save the current settings under a name (saving the same name replaces it) or delete the chosen one.
 
+
+To save ad params with an ad server, choose it in **Ads**, type them joined with `&` in the box underneath (e.g. `ad.lib=KOR&ad.kv=genre:news&ad.breakend=chop`, up to 10 `ad.*` params), then **Presets…** → name → **Save preset**. Make one preset per variant (e.g. `fw2 KOR`, `fw2 JPN`).
 - An engine's default version isn't pinned, so a preset follows the default when it's bumped; choose an exact version to pin it.
 - Changing a setting by hand clears the Preset menu, since the settings no longer match it.
 - The source and rays aren't part of a preset.
@@ -29,7 +31,7 @@ The address bar always describes what's playing and how, so reloading the page o
 | `rays=` | Ray letters to sign in, e.g. `fed` (synced channels only) |
 | `delay=` | Uplynk `delay=` seconds to sign in, e.g. `20` (synced channels only; see [[Latency and Drift]]) |
 | `ad=` | SSAI ad server name from the account's list, e.g. `fw2` (synced channels only) |
-| `adp=` | That load's `ad.*` params, URL-encoded, e.g. `adp=ad.lib%3DKOR` (with `ad=` only) |
+| `ad.*=` | That load's ad params, as signed, e.g. `ad.lib=KOR&ad.kv=genre:news` (with `ad=` only; links using the older `adp=` still work) |
 | `cmcd=1` | Send CMCD with every request (see below) |
 | Tab | `#latency`, `#abr`, `#keys`, `#meta`, `#tracks`, `#manifest`, `#network`, `#log` |
 
