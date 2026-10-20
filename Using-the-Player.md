@@ -7,7 +7,7 @@
 | **Preset** | A saved setup (format, engine and version, DRM, delay, CMCD) applied to the selected channel; press **Load** after. See *Presets* below. |
 | **Format** | HLS or DASH. Changing it keeps the engine if it plays that format (DASH: Shaka or dash.js; HLS: hls.js, Shaka or Native), otherwise switches to one that does. |
 | **Player engine** | hls.js, Shaka Player or dash.js, any version (see below), or **Native** (the browser's own HLS player; listed only where the browser plays HLS itself, i.e. Safari). |
-| **Ads** | Server-side ad insertion: the ad configuration to sign as `ad=<name>`, from the channel's account's **Ad servers** list (see [[Uplynk Accounts and Channel Sync]]). **None** plays without ads. Disabled for pasted URLs and accounts with no names set up. |
+| **Ads** | Server-side ad insertion: the ad configuration to sign as `ad=<name>`, from the channel's account's **Ad servers** list (see [[Uplynk Accounts and Channel Sync]]). **None** plays without ads. With one chosen, a box under it takes this load's own `ad.*` params (e.g. `ad.lib=KOR`), signed on top of the account's defaults. Disabled for pasted URLs and accounts with no names set up. |
 | **DRM** | None, Widevine (DASH), PlayReady (DASH), FairPlay (HLS, Safari). Choosing Widevine or PlayReady switches to DASH and signs a Preplay session; it uses dash.js if that's the selected engine, otherwise Shaka. FairPlay switches to HLS and the Native engine. 🔒 DRM channels get FairPlay automatically in Safari and Widevine elsewhere. |
 
 ### Presets
@@ -29,6 +29,7 @@ The address bar always describes what's playing and how, so reloading the page o
 | `rays=` | Ray letters to sign in, e.g. `fed` (synced channels only) |
 | `delay=` | Uplynk `delay=` seconds to sign in, e.g. `20` (synced channels only; see [[Latency and Drift]]) |
 | `ad=` | SSAI ad server name from the account's list, e.g. `fw2` (synced channels only) |
+| `adp=` | That load's `ad.*` params, URL-encoded, e.g. `adp=ad.lib%3DKOR` (with `ad=` only) |
 | `cmcd=1` | Send CMCD with every request (see below) |
 | Tab | `#latency`, `#abr`, `#keys`, `#meta`, `#tracks`, `#manifest`, `#network`, `#log` |
 
