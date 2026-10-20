@@ -4,11 +4,11 @@ Three numbers, measured once a second **at the playhead** (what's on screen, not
 
 | Measure | What it is |
 |---|---|
-| **ID3 wallclock** | The encoder's timestamp in each segment's ID3 `TXXX` frame, carried forward to the frame on screen: `now − (wallclock + (currentTime − sample time))`. Needs `wallclock: 1` in the slicer's config; many slicers don't have it. The Latency tab's ID3 row says which case you're in: *no ID3 in the stream yet*, or *ID3 has no wallclock* (the slicer setting is off), and the Metadata tab counts ID3 frames by kind. For slicers in csl-slicer-console (with `CSL_API_TOKEN` set) the row says outright when the slicer has it off. |
+| **Encoder wallclock** | The encoder's time carried in the segments. **DASH** (Shaka, dash.js, v3.15.0+): the `prft` box in each video segment, anchored at the segment's start; the Metadata tab's **prft** row counts them or says none were found. **HLS**: the timestamp in each segment's ID3 `TXXX` frame, carried forward to the frame on screen: `now − (wallclock + (currentTime − sample time))`. Needs `wallclock: 1` in the slicer's config; many slicers don't have it. The Latency tab's ID3 row says which case you're in: *no ID3 in the stream yet*, or *ID3 has no wallclock* (the slicer setting is off), and the Metadata tab counts ID3 frames by kind. For slicers in csl-slicer-console (with `CSL_API_TOKEN` set) the row says outright when the slicer has it off. |
 | **Program date-time (PDT)** | The playhead's wall-clock time from `#EXT-X-PROGRAM-DATE-TIME` (HLS) or the MPD's availability timeline (DASH, plus the measured offset, below), compared with now. |
 | **Live-edge drift** | Playhead to the live edge of the playlist or MPD. |
 
-The headline **Latency** uses ID3 when the stream has it, otherwise PDT. Wall-clock latency is only measured on live streams (a VOD's dates can be years old).
+The headline **Latency** uses the encoder wallclock (ID3 or prft) when the stream has it, otherwise PDT. Wall-clock latency is only measured on live streams (a VOD's dates can be years old).
 
 ## Which clock
 A program date is only as good as the clock behind it, and Uplynk's defaults aren't the encoder's. The **Clock** table in the Latency tab says which one you're looking at.
