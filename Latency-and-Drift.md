@@ -8,7 +8,9 @@ Three numbers, measured once a second **at the playhead** (what's on screen, not
 | **Program date-time (PDT)** | The playhead's wall-clock time from `#EXT-X-PROGRAM-DATE-TIME` (HLS) or the MPD's availability timeline (DASH, plus the measured offset, below), compared with now. |
 | **Live-edge drift** | Playhead to the live edge of the playlist or MPD. |
 
-The headline **Latency** uses the encoder wallclock (ID3 or prft) when the stream has it, otherwise PDT. Wall-clock latency is only measured on live streams (a VOD's dates can be years old).
+The headline **Latency** uses the encoder wallclock (ID3 or prft) when the stream has it, otherwise PDT.
+
+On a slicer with `wallclock: 1` the encoder wallclock reads about one slice (≈ 4 s) more than the `pdts=latency` program date, on HLS and DASH alike: Uplynk stamps the two at different points of a slice (most likely capture start vs slice complete). It isn't a player error; the wallclock is the closer to glass-to-glass. Wall-clock latency is only measured on live streams (a VOD's dates can be years old).
 
 ## Which clock
 A program date is only as good as the clock behind it, and Uplynk's defaults aren't the encoder's. The **Clock** table in the Latency tab says which one you're looking at.
