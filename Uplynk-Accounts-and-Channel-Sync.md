@@ -30,3 +30,8 @@ The channels API returns **at most 40 channels per request** (`page_size` above 
 | `rejected the credentials (401)` | Wrong workspace ID / API key, or a bad scoped key |
 | `lack the required scope` | Scoped key without `video.services.channels:read` |
 | `reported N channels but only M came back` | A page went missing mid-sync; run it again |
+
+## Ad servers (SSAI)
+Uplynk inserts ads only when the playback URL names an ad configuration: `ad=<name>` (e.g. `ad=fw2`). Without it there are no ads; a name the workspace doesn't have stops playback. Uplynk has no API that lists them, so add each account's names by hand: **Uplynk Accounts → Edit → Ad servers**, with an optional description and default `ad.*` params (e.g. `ad.breakend=chop&ad.flex=10`) that are signed whenever that ad server is chosen.
+
+The player's **Ads** menu then offers the names for that account's channels. Deep links and presets carry the choice as `ad=`.
