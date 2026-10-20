@@ -3,7 +3,7 @@
 The home page lists every active channel, grouped by Uplynk account.
 
 ## Finding channels
-- **Filter** box: matches name, channel ID, external ID and slicer ID. Type `drm` to list only Studio DRM channels. `/?q=<text>` opens the dashboard already filtered.
+- **Filter** box: matches name, channel ID, external ID and slicer ID. Type `drm` to list only Studio DRM channels, or `attention`, `stale`, `behind`, `error` to filter by health. `/?q=<text>` opens the dashboard already filtered.
 - **Account chips** under the title jump to an account (opening it if collapsed) and highlight the account you're scrolled to.
 - **Collapse all / Expand all**, or click an account heading. Collapsed accounts are remembered in your browser.
 - **☆ / ★** pins a channel to the top of its account.
@@ -20,6 +20,25 @@ csl-slicer-console (v1.16.0+, with `PLAYER_BASE_URL` set) puts a **▶ Player** 
 - **▶ Play HLS** opens the player on that channel.
 - **Copy HLS / Copy DASH** sign a URL and copy it. If Uplynk refuses it (e.g. `Non dash asset`), the button shows `Copied ⚠` and a banner gives the reason.
 - **Advanced…** opens the Sign URL page for that channel (Preplay, DRM, extra params, token lifetime), with **← Back to channels**.
+
+## Channel health
+Every 10 minutes (`CHANNEL_HEALTH_INTERVAL`) the server fetches each active channel's HLS, signed with `pdts=latency` so segment dates are the encoder's clock, and measures how old the newest segment is. Each tile gets a badge (hover for details and when it was checked):
+
+| Badge | Meaning |
+|---|---|
+| 🟢 `● 32 s` | At the live edge. About 30 s is normal with the default delay. |
+| 🟡 `● 2 m behind` | Newest segment more than 90 s old. |
+| 🔴 `● stale 25 m` | More than 5 minutes old, or the playlist has ended: the slicer has likely stopped sending. |
+| 🔴 `✕ error` | Uplynk refused the playlist; hover for its reason (e.g. `HTTP 404`). |
+| ⚪ `● no dates` | The playlist has no program dates to measure against. |
+
+The header shows **⚠ N need attention** (click to filter to them) or **✓ all at the live edge**. **Check health** runs the check now. From the Pi:
+
+```bash
+docker exec player-test-harness flask --app app check-health [--account LABEL]
+```
+
+Each check fetches two playlists per channel from Uplynk; set `CHANNEL_HEALTH_INTERVAL=0` to turn the background check off and use **Check health** only on demand.
 
 ## Working with many channels
 Tick channels (or **Select all** on an account — it only selects what the filter shows). A bar appears at the bottom:
