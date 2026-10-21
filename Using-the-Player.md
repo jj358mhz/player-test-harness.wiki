@@ -3,7 +3,7 @@
 ## Load bar
 | Control | Notes |
 |---|---|
-| **Preset** | First in the bar. A saved setup (format, engine and version, DRM, delay, ads, Uplynk params, CMCD) that sets the controls after it for the selected channel; press **Load** after. See *Presets* below. |
+| **Preset** | First in the bar. A saved setup (an optional channel, format, engine and version, DRM, delay, ads, Uplynk params, CMCD) that selects its channel if it names one and sets the controls after it; press **Load** after. See *Presets* below. |
 | **Channel or URL** | A synced channel (★ = pinned), or **Paste a URL…** for anything else. A pasted `.mpd` switches to DASH. |
 | **Format** | HLS or DASH. Changing it keeps the engine if it plays that format (DASH: Shaka or dash.js; HLS: hls.js, Shaka or Native), otherwise switches to one that does. |
 | **Player engine** | hls.js, Shaka Player or dash.js, any version (see below), or **Native** (the browser's own HLS player; listed only where the browser plays HLS itself, i.e. Safari). |
@@ -12,15 +12,15 @@
 | **DRM** | None, Widevine (DASH), PlayReady (DASH), FairPlay (HLS, Safari). Choosing Widevine or PlayReady switches to DASH and signs a Preplay session; it uses dash.js if that's the selected engine, otherwise Shaka. FairPlay switches to HLS and the Native engine. 🔒 DRM channels get FairPlay automatically in Safari and Widevine elsewhere. |
 
 ### Presets
-A preset is a named setup of format, engine and version, DRM, delay, ads, Uplynk params and CMCD, saved on the server so every browser sees the same list. Pick one in **Preset** and press **Load**; whatever the preset doesn't name goes back to the default (no DRM means the channel's own default).
+A preset is a named setup of an optional channel, format, engine and version, DRM, delay, ads, Uplynk params and CMCD, saved on the server so every browser sees the same list. Pick one in **Preset** and press **Load**: a preset with a channel selects it first; one without applies to whichever channel is selected. Whatever the preset doesn't name goes back to the default (no DRM means the channel's own default).
 
-- **Save as preset…** (second row, with Copy link and Save session) saves the current settings under a name; saving the same name replaces it.
-- The **Presets** page (site menu, `/presets`) lists every preset in plain words (`DASH · Shaka 5.3.0 · Widevine · delay 30 s`), and adds, edits, renames and deletes them. **Open in player** opens the player with one applied (`https://player.example.com/player?preset=<id>`).
+- **Save as preset…** (second row, with Copy link and Save session) saves the current settings under a name; saving the same name replaces it. **Include channel** (on when a synced channel is selected) saves the channel with it.
+- The **Presets** page (site menu, `/presets`) lists every preset in plain words (`DASH · Shaka 5.3.0 · Widevine · delay 30 s`), and adds, edits, renames and deletes them; its **Channel** menu picks a channel (None = any channel), shown first in the list as `▶ <channel>`. **Open in player** opens the player with one applied (`https://player.example.com/player?preset=<id>`) and, when the preset names a channel, plays it.
 
 To save params with a preset, type them in **Params** (e.g. `ad.lib=KOR&ad.kv=genre:news&ad.breakend=chop`, up to 20), then **Save as preset…** → name → **Save**; or fill in **Uplynk params** on the Presets page. Make one preset per variant (e.g. `fw2 KOR`, `fw2 JPN`).
 - An engine's default version isn't pinned, so a preset follows the default when it's bumped; choose an exact version to pin it.
-- Changing a setting by hand clears the Preset menu, since the settings no longer match it.
-- The source and rays aren't part of a preset.
+- Changing a setting by hand (or picking another channel, for a preset with one) clears the Preset menu, since the settings no longer match it.
+- Pasted URLs and rays aren't part of a preset.
 
 ### Params
 **Params** signs Uplynk customization params (docs: "Customize Playback via Parameters") into the next load.
