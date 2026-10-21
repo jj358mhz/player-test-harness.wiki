@@ -30,6 +30,9 @@ For channels and assets (not events), Preplay creates a **session** and returns:
 
 The player uses Preplay automatically when you pick a DRM.
 
+### Sharing a Preplay request
+To hand a Preplay problem to Uplynk, open **Advanced…** on the channel card, choose **Mode: Preplay v2 session**, add the params (one per line, e.g. `ad=<ad config name>` and `ad.preroll=1`) and **Sign**. The **Preplay request** box shows the signed `/preplay/channel/<id>.json?…&sig=…` URL that was sent, even when Preplay fails; **Copy** it and share it. It works until the token expires, so raise **Token lifetime (s)** (e.g. 3600) to give them time. The player logs the same URL as `PREPLAY` in the Log tab. It's only shown: Activity doesn't store it and saved sessions redact `sig=`.
+
 ## Manifest check
 After signing, the server fetches the manifest once and reports Uplynk's answer: `✓` with timing, or the error text (for example `HTTP 400: Non dash asset <id>` when the content has no DASH packaging). It's shown on the Sign URL page, the dashboard copy buttons and in the player, and stored in **Activity**.
 
@@ -42,7 +45,9 @@ Session-authenticated JSON (send the page's CSRF token in `X-CSRFToken`):
 ```jsonc
 POST /api/playback
 {"channel_id": 12, "manifest": "mpd", "mode": "preplay", "drm": "wv", "params": {"rays": "fed"}}
-// → {url, expires_at, mode, manifest, drm, probe, prefix, sid, drm_config, event_id}
+// → {url, expires_at, mode, manifest, drm, probe, prefix, sid, drm_config, preplay_request, event_id}
 ```
+
+In Preplay mode `preplay_request` is the signed request sent to Uplynk; a failed Preplay answers `400 {error, preplay_request}`.
 
 `GET /api/channels` lists active channels. Signatures are never stored; Activity keeps the base URL and parameters only.
