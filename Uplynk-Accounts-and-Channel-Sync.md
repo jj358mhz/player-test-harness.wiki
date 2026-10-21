@@ -32,6 +32,14 @@ The channels API returns **at most 40 channels per request** (`page_size` above 
 | `reported N channels but only M came back` | A page went missing mid-sync; run it again |
 
 ## Ad servers (SSAI)
-Uplynk inserts ads only when the playback URL names an ad configuration: `ad=<name>` (e.g. `ad=fw2`). Without it there are no ads; a name the workspace doesn't have stops playback. Uplynk has no API that lists them, so add each account's names by hand: **Uplynk Accounts → Edit → Ad servers**, with an optional description and default `ad.*` params (e.g. `ad.breakend=chop&ad.flex=10`) that are signed whenever that ad server is chosen.
+Uplynk inserts ads only when the playback URL names an ad configuration: `ad=<name>` (e.g. `ad=fw2`). Without it there are no ads; a name the workspace doesn't have stops playback.
 
-The player's **Ads** menu then offers the names for that account's channels. Deep links and presets carry the choice as `ad=`.
+**Sync lists them (v3.25.0).** Every channel sync also reads the account's ad configurations from `GET /api/v4/ads/servers` (undocumented; classic auth, even when the account has a scoped key). Each one's `name` is the CMS's **Ad Configuration Name**, the `ad=` value; its `type` (e.g. a promo carousel type) and `provider` are shown too.
+- New names are added.
+- Names you already have keep their description and default `ad.*` params, and get the type and provider.
+- A name Uplynk stops listing is kept with its params and marked **not listed**; remove it by hand if it's gone for good.
+- If the ad server request fails, the channel sync still succeeds and its message says why.
+
+You can still add names by hand: **Uplynk Accounts → Edit → Ad servers**, with an optional description and default `ad.*` params (e.g. `ad.breakend=chop&ad.flex=10`) that are signed whenever that ad server is chosen. Rows from sync show **synced**.
+
+The player's **Ads** menu then offers the names (with their type) for that account's channels. It starts at **None**: nothing picks an ad server for a channel. Deep links and presets carry the choice as `ad=`.
