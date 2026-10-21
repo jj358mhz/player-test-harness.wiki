@@ -18,6 +18,7 @@ The channels API returns **at most 40 channels per request** (`page_size` above 
 - Marks channels that disappeared from Uplynk as **inactive** (hidden) — only after a complete, successful read.
 - Keeps your **pins** (favorites) and brings a returning channel back.
 - Records the time and any error on the account.
+- Lists the account's ad servers too (see *Ad servers* below).
 
 ## Running sync
 - **UI:** Sync per account, or **⟳ Sync all** on the dashboard.
