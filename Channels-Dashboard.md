@@ -6,7 +6,7 @@ The home page lists every active channel, grouped by Uplynk account.
 - **Filter** box: matches name, channel ID, external ID and slicer ID. Type `drm` to list only Studio DRM channels, or `attention`, `stale`, `behind`, `error` to filter by health. `/?q=<text>` opens the dashboard already filtered.
 - **Account chips** under the title jump to an account (opening it if collapsed) and highlight the account you're scrolled to.
 - **Collapse all / Expand all**, or click an account heading. Collapsed accounts are remembered in your browser.
-- **☆ / ★** pins a channel to the top of its account.
+- **☆ / ★** pins a channel to the top of its account. Pinned cards have a gold border, and a gold double rule with a ★ separates them from the rest of the account's channels (hidden while the filter leaves no pinned card above it or none below).
 
 ## Each channel tile
 - Thumbnail, name (wraps to two lines; hover for the full name), and full-width **ID / Ext / Slicer** rows (hover for the full value). With `CSL_BASE_URL` set, the slicer is a link to its card in csl-slicer-console.
@@ -19,7 +19,7 @@ csl-slicer-console (v1.16.0+, with `PLAYER_BASE_URL` set) puts a **▶ Player** 
 
 With csl-slicer-console v1.18.0+ each slicer card also shows its channel's **health badge** (the worst, if the slicer feeds several channels), linking to the channel's health page here. The console reads it from `/api/health/slicers` with the token both apps share (`CSL_API_TOKEN` here, `PLAYER_API_TOKEN` there); set the console's `PLAYER_API_URL` to where it reaches this app (on the Pi: `http://player-test-harness:5000`).
 - **🔒 DRM** badge under the name for Studio DRM channels; their button reads **▶ Play DRM** and opens the player set to Widevine (DASH) in Chrome. See [[DRM Playback]].
-- **▶ Play HLS** opens the player on that channel.
+- **▶ Play HLS** (green) opens the player on that channel.
 - **Copy HLS / Copy DASH** sign a URL and copy it. If Uplynk refuses it (e.g. `Non dash asset`), the button shows `Copied ⚠` and a banner gives the reason.
 - **Advanced…** opens the Sign URL page for that channel (Preplay, DRM, extra params, token lifetime), with **← Back to channels**.
 
