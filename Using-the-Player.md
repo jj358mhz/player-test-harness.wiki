@@ -3,23 +3,32 @@
 ## Load bar
 | Control | Notes |
 |---|---|
-| **Preset** | First in the bar. A saved setup (format, engine and version, DRM, delay, ads, CMCD) that sets the controls after it for the selected channel; press **Load** after. See *Presets* below. |
+| **Preset** | First in the bar. A saved setup (format, engine and version, DRM, delay, ads, Uplynk params, CMCD) that sets the controls after it for the selected channel; press **Load** after. See *Presets* below. |
 | **Channel or URL** | A synced channel (★ = pinned), or **Paste a URL…** for anything else. A pasted `.mpd` switches to DASH. |
 | **Format** | HLS or DASH. Changing it keeps the engine if it plays that format (DASH: Shaka or dash.js; HLS: hls.js, Shaka or Native), otherwise switches to one that does. |
 | **Player engine** | hls.js, Shaka Player or dash.js, any version (see below), or **Native** (the browser's own HLS player; listed only where the browser plays HLS itself, i.e. Safari). |
-| **Ads** | Server-side ad insertion: the ad configuration to sign as `ad=<name>`, from the channel's account's **Ad servers** list (see [[Uplynk Accounts and Channel Sync]]). **None** plays without ads. With one chosen, **Ad params** (left of the second row) takes this load's own `ad.*` params (e.g. `ad.lib=KOR`), signed on top of the account's defaults. Disabled for pasted URLs and accounts with no names set up. |
+| **Ads** | Server-side ad insertion: the ad configuration to sign as `ad=<name>`, from the channel's account's **Ad servers** list (see [[Uplynk Accounts and Channel Sync]]). **None** plays without ads. This load's own `ad.*` params (e.g. `ad.lib=KOR`) go in **Params**, signed on top of the account's defaults. Disabled for pasted URLs and accounts with no names set up. |
+| **Params** | Second row, left; synced channels only. Uplynk customization params signed into this load, joined with `&`, e.g. `expand=ad_01,playback_01&ifo=1`. See *Params* below. |
 | **DRM** | None, Widevine (DASH), PlayReady (DASH), FairPlay (HLS, Safari). Choosing Widevine or PlayReady switches to DASH and signs a Preplay session; it uses dash.js if that's the selected engine, otherwise Shaka. FairPlay switches to HLS and the Native engine. 🔒 DRM channels get FairPlay automatically in Safari and Widevine elsewhere. |
 
 ### Presets
-A preset is a named setup of format, engine and version, DRM, delay, ads and CMCD, saved on the server so every browser sees the same list. Pick one in **Preset** and press **Load**; whatever the preset doesn't name goes back to the default (no DRM means the channel's own default).
+A preset is a named setup of format, engine and version, DRM, delay, ads, Uplynk params and CMCD, saved on the server so every browser sees the same list. Pick one in **Preset** and press **Load**; whatever the preset doesn't name goes back to the default (no DRM means the channel's own default).
 
 - **Save as preset…** (second row, with Copy link and Save session) saves the current settings under a name; saving the same name replaces it.
 - The **Presets** page (site menu, `/presets`) lists every preset in plain words (`DASH · Shaka 5.3.0 · Widevine · delay 30 s`), and adds, edits, renames and deletes them. **Open in player** opens the player with one applied (`https://player.example.com/player?preset=<id>`).
 
-To save ad params with an ad server, choose it in **Ads**, type them joined with `&` in **Ad params** (e.g. `ad.lib=KOR&ad.kv=genre:news&ad.breakend=chop`, up to 10 `ad.*` params), then **Save as preset…** → name → **Save**; or fill in the same fields on the Presets page. Make one preset per variant (e.g. `fw2 KOR`, `fw2 JPN`).
+To save params with a preset, type them in **Params** (e.g. `ad.lib=KOR&ad.kv=genre:news&ad.breakend=chop`, up to 20), then **Save as preset…** → name → **Save**; or fill in **Uplynk params** on the Presets page. Make one preset per variant (e.g. `fw2 KOR`, `fw2 JPN`).
 - An engine's default version isn't pinned, so a preset follows the default when it's bumped; choose an exact version to pin it.
 - Changing a setting by hand clears the Preset menu, since the settings no longer match it.
 - The source and rays aren't part of a preset.
+
+### Params
+**Params** signs Uplynk customization params (docs: "Customize Playback via Parameters") into the next load.
+
+- **+ param** lists the documented params for live channels, in three groups: General (`expand`, `ddp`, `ifo`, `maxfps`, subtitles, geoblocking, …), Ads (`ad.breakend`, `ad.flex`, `ad.kv`, `ad.timedmeta`, …) and Studio DRM (`drm_policy_name`, `ck`, `fp.hdcp`, Widevine `rmp.*`, PlayReady `pr.*`). Picking one adds `key=` (with a typical value) to the box and shows a line on what it does.
+- **`expand=`** names parameter expansion sets from the CMS **Parameter Expansion** page, comma-separated (`expand=ad_01,playback_01`); Uplynk expands them server-side. No API lists them, so type the names.
+- Besides the menu, any `ad.*`, `fp.*` (e.g. `fp.hd.hdcp`), `rmp.*` and `pr.*` key is accepted. `ad.*` needs an ad server in **Ads**, or an `expand=` set (which can carry `ad=`).
+- Keys the player sets itself are refused, with where to set them: `ad` (Ads), `rays` (ABR tab), `delay` (Delay), `pdts`, CMCD, `ak` and the token (`tc`, `exp`, `cid`, `sig`, …). Values use plain characters only.
 
 ### Deep links
 The address bar always describes what's playing and how, so reloading the page or sharing the link gives the same view. **Copy link** (next to Load) copies it.
@@ -33,7 +42,7 @@ The address bar always describes what's playing and how, so reloading the page o
 | `rays=` | Ray letters to sign in, e.g. `fed` (synced channels only) |
 | `delay=` | Uplynk `delay=` seconds to sign in, e.g. `20` (synced channels only; see [[Latency and Drift]]) |
 | `ad=` | SSAI ad server name from the account's list, e.g. `fw2` (synced channels only) |
-| `ad.*=` | That load's ad params, as signed, e.g. `ad.lib=KOR&ad.kv=genre:news` (with `ad=` only; links using the older `adp=` still work) |
+| Params | That load's Uplynk params, as signed, e.g. `expand=ad_01&ad.lib=KOR&ifo=1` (synced channels only; links using the older `adp=` still work) |
 | `cmcd=1` | Send CMCD with every request (see below) |
 | Tab | `#latency`, `#abr`, `#keys`, `#meta`, `#tracks`, `#manifest`, `#network`, `#log` |
 
