@@ -54,7 +54,7 @@ Tick channels (or **Select all** on an account — it only selects what the filt
 | **Pin / Unpin** | For all selected channels |
 
 ## How the DRM badge is learned
-Whenever the harness signs HLS for a channel (Play, Copy, Check), it fetches the first media playlist and looks at its keys: FairPlay keys mean Studio DRM. A Preplay answer saying DRM is required counts too. The result is saved on the channel, so the badge appears after the first Play or Check. To fill in every channel at once:
+Whenever the harness signs HLS for a channel (Play, Copy, Check), it fetches the first media playlist and looks at its keys: FairPlay keys mean Studio DRM. Some Studio DRM channels list plain AES-128 keys instead; for those the harness asks Uplynk for one content key, and a refusal (`400 DRM disallows raw key request`) means Studio DRM too. A Preplay answer saying DRM is required counts too. The result is saved on the channel, so the badge appears after the first Play or Check. To fill in every channel at once:
 
 ```bash
 docker exec player-test-harness flask --app app check-encryption [--account LABEL]

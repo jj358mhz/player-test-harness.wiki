@@ -20,3 +20,6 @@
 | hls.js logs `bufferSeekOverHole` | Recoverable housekeeping; logged as a notice, not an error. |
 
 Still stuck? `playerEngine` in the browser console gives you the live engine for inspection.
+
+## `keyLoadError (HTTP 400)` in hls.js
+The channel is Studio DRM behind AES-128 keys: Uplynk serves the ad keys but refuses content keys (`DRM disallows raw key request`). Since v3.27.4 the harness detects this on the first Play or health check and switches to Widevine DASH (**▶ Play DRM**). If it still plays as HLS, reload the page after the next health check, or run `flask --app app check-encryption` on the server.
