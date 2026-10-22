@@ -125,6 +125,8 @@ Live/VOD, engine and version, DRM state (e.g. `Widevine · keys usable`), encryp
 | **Buffer** | Seconds buffered ahead. |
 | **Ray** | The Uplynk rendition playing (see [[Uplynk Conventions]]). |
 | **Rebuffers** | Stalls after playback started, and total stalled time. |
+
+In the **Log**, each stall shows as `REBUFFER` and `RESUMED … after N s stalled`. If the playhead moves without playing through, the Log says why: `GAP JUMP` (the engine skipped a hole after a stall, with the seconds of content skipped; also marked on the timeline), `JUMP TO LIVE` (Jump to live, auto-sync, tab return) or `SEEK`.
 | **Errors** | Fatal player errors and HTTP failures. Recoverable housekeeping (e.g. `bufferSeekOverHole`) is logged as a notice instead. |
 
 ## Timeline

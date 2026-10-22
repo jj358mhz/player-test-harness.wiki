@@ -33,7 +33,7 @@ The newest slice is the same for HLS and DASH; the difference is where each engi
 **Delay** in the load bar signs Uplynk's `delay=` (seconds behind live; **Default** is the channel's latency profile, 60 s unless set). Synced channels only; it's kept in deep links as `delay=`.
 
 ## Bands
-Awesome < 10 s · Good 10–19 · Average 19–25 · Above avg 25–40 · Yuk > 40.
+GOAT < 10 s · Awesome 10–19 · Good 19–25 · Average 25–45 · Yuk > 45.
 
 ## Reading the timeline
 Latency ≈ *how late the stream is at the live edge* + *drift*.
