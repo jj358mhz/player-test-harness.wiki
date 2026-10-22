@@ -126,7 +126,7 @@ Live/VOD, engine and version, DRM state (e.g. `Widevine · keys usable`), encryp
 | **Ray** | The Uplynk rendition playing (see [[Uplynk Conventions]]). |
 | **Rebuffers** | Stalls after playback started, and total stalled time. |
 
-In the **Log**, each stall shows as `REBUFFER` and `RESUMED … after N s stalled`. If the playhead moves without playing through, the Log says why: `GAP JUMP` (the engine skipped a hole after a stall, with the seconds of content skipped; also marked on the timeline), `JUMP TO LIVE` (Jump to live, auto-sync, tab return) or `SEEK`.
+In the **Log**, each stall shows as `REBUFFER` and `RESUMED … after N s stalled`. If the playhead moves without playing through, the Log says why: `GAP JUMP` (the engine skipped a hole after a stall, with the seconds of content skipped; also marked on the timeline), `JUMP TO LIVE` (Jump to live, auto-sync, tab return) or `SEEK`. On DASH, a stall also logs `MPD @ STALL`: the newest two Periods (ad or content, start–end, how far their listed video segments reach) and whether the playhead has run past the last listed segment, repeated whenever an MPD refresh changes that during the stall. It tells a player that ignored available segments from a stream that hadn't published them.
 | **Errors** | Fatal player errors and HTTP failures. Recoverable housekeeping (e.g. `bufferSeekOverHole`) is logged as a notice instead. |
 
 ## Timeline
