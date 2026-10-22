@@ -61,3 +61,7 @@ docker exec player-test-harness flask --app app check-encryption [--account LABE
 ```
 
 AES-128 (Uplynk's default encryption) gets no badge; it plays in any browser.
+
+The background health check reads the same playlist, so badges also appear on their own within one check interval.
+
+**Ad breaks don't count.** Uplynk's ads are AES-128 even on Studio DRM channels, so a playlist window that holds only ad slices says nothing and is ignored. Once a channel is marked DRM it stays DRM: Play and the health check never remove the badge. If Studio DRM really is turned off on a channel, run `check-encryption` (above), the only thing that clears it.
