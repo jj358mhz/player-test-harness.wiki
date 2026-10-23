@@ -132,7 +132,7 @@ In the **Log**, each stall shows as `REBUFFER` and `RESUMED … after N s stalle
 ## Timeline
 The last five minutes: latency (solid) and live-edge drift (dashed) on one seconds scale with their current values at the right, and events underneath — ray switches, key/license loads, SCTE-35 cues, discontinuities and errors. Ad breaks are shaded.
 
-Under it, **Buffer & bandwidth** on the same time axis: forward buffer (seconds, filled) and the player's bandwidth estimate (line, scaled to its peak), with stalls shaded red and ad breaks purple. A buffer that drains to zero before a stall means segments weren't arriving; a stall with buffer left means the player didn't move on. The **Now** strip below names the Uplynk asset on screen (ad or content), how long it has played, which ad of the break it is and how far into the break.
+Under it, **Buffer & bandwidth** on the same time axis: forward buffer (seconds, filled) and the player's bandwidth estimate (line, scaled to its peak), with stalls shaded red and ad breaks purple. A buffer that drains to zero before a stall means segments weren't arriving; a stall with buffer left means the player didn't move on. The **Now** strip below names the Uplynk asset on screen (ad or content), how long it has played, which ad of the break it is and how far into the break. Saved sessions keep the buffer, bandwidth and stalls (v3.31.0), and the replay page draws the same chart.
 
 ## Tabs
 - **Latency** — Current / Average / Max / Min tiles (with times), the three latency measures side by side, a chart, Jump to live, and auto-sync.
