@@ -23,7 +23,7 @@ python3 -c 'import base64,os;print(base64.urlsafe_b64encode(os.urandom(32)).deco
 |---|---|
 | `SECRET_KEY` | Signs session cookies |
 | `FERNET_KEY` | Encrypts Uplynk credentials at rest |
-| `BOOTSTRAP_ADMIN_EMAIL` / `PASSWORD` | First admin, created only while there are no users |
+| `BOOTSTRAP_ADMIN_EMAIL` / `PASSWORD` | First admin, created only on the first start with an empty database (the email is stored lowercase, v3.32.4); ignored after that. Write a `$` in the password as `$$` |
 | `UPLYNK_API_BASE`, `UPLYNK_CONTENT_BASE` | API and playback hosts (defaults are Uplynk's) |
 | `PLAYBACK_TOKEN_TTL` | Default token lifetime, seconds (3600) |
 | `SESSION_RETENTION_DAYS` | Days to keep recorded sessions (30; `0` = until deleted) |

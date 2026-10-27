@@ -17,6 +17,8 @@
 | Sync `401` / scope error | See [[Uplynk Accounts and Channel Sync]]. |
 | Latency far higher than drift explains | The Preplay session may be old; press **Load** for a fresh one ([[Latency and Drift]]). |
 | `/player` says "Player not built" | The frontend wasn't built. The Docker image builds it; locally run `npm --prefix frontend ci && npm --prefix frontend run build`. |
+| Login says *Invalid email or password* for the bootstrap admin | The admin is created only on the first start with an empty database; the database volume survives rebuilds, so later `.env` edits change nothing (the log says `BOOTSTRAP_ADMIN_EMAIL/PASSWORD ignored`). Check `docker logs player-test-harness 2>&1 \| grep -i bootstrap`, then reset the password with `flask --app app set-password <email>` ([[Getting Started]]). Before v3.32.4 a mixed-case email couldn't log in. In `.env`, write `$` as `$$`. |
+| Pi-hole: `Client <server> has been rate-limited` (1000 queries / 60 s) | Before v3.32.3 the health check opened a new connection, and made a new DNS lookup, for every request (~3 per channel). Upgrade; it now reuses one connection per thread. |
 | Header shows a commit hash instead of `vX.Y.Z` | That commit isn't tagged; the tag deploy after a release fixes it. |
 | hls.js logs `bufferSeekOverHole` | Recoverable housekeeping; logged as a notice, not an error. |
 
