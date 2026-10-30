@@ -30,6 +30,8 @@ python3 -c 'import base64,os;print(base64.urlsafe_b64encode(os.urandom(32)).deco
 | `CHANNEL_SYNC_INTERVAL` | Background channel sync in minutes (60; `0` = off) |
 | `CHANNEL_HEALTH_INTERVAL` | Background channel health check in minutes (10; `0` = off). See [[Channels Dashboard]]. |
 | `HEALTH_HISTORY_DAYS` | Days of health checks kept for the sparklines and health pages (7) |
+| `EVENT_SYNC_PAST_HOURS` | Live events sync window: events expected to start from this many hours ago (24) |
+| `EVENT_SYNC_AHEAD_DAYS` | Live events sync window: up to this many days ahead (7) |
 | `CSL_BASE_URL` | csl-slicer-console URL, e.g. `https://csl.example.com`; turns slicer IDs into links (optional). Set the console's `PLAYER_BASE_URL` for links back. |
 | `CSL_API_TOKEN` | Shared secret for the console's settings API; the same value as the console's `PLAYER_API_TOKEN` (v1.17.0+). Turns on the **Slicer wallclock** row (optional). Generate with `python3 -c "import secrets; print(secrets.token_urlsafe(32))"`. |
 | `CSL_API_URL` | Where this container reaches the console (default `CSL_BASE_URL`). On a shared Docker network use the service name, e.g. `http://csl-slicer-console:5000`. |
