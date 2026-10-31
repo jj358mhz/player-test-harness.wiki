@@ -6,11 +6,11 @@ The home page lists every active channel, grouped by Uplynk account.
 Once any account has **Sync live events** on (see [[Uplynk Accounts and Channel Sync]]), the title becomes two tabs: **Channels** and **Events**, each with its count. **Events** (`/?tab=events`) lists each account's live events, grouped per account like channels, pinned first and then by start time. Filter, chips, collapse, pins, Copy and the batch bar work the same on both tabs.
 
 Each event card shows:
-- A phase badge: **Pre-event** (blue, not started yet), **● Live** (magenta, started and not stopped) or **Ended**. Hover for Uplynk's own state.
+- A phase badge: **Pre-event** (blue, not started yet) or **● Live** (magenta, started and not stopped). Hover for Uplynk's own state. Ended events (an actual stop time) drop off at the next sync (v3.33.1).
 - **Start** and **Stop** in your local time: the actual time once it happened, otherwise the scheduled one, marked *(scheduled)*.
-- The filter matches `pre`, `live` and `ended` too.
+- The filter matches `pre` and `live` too.
 
-Health and the DRM check only look at events while they're live; pre-event and ended events get no health badge.
+Health and the DRM check only look at events while they're live; pre-event events get no health badge.
 
 ## Finding channels
 - **Filter** box: matches name, channel ID, external ID and slicer ID. Type `drm` to list only Studio DRM channels, or `attention`, `stale`, `behind`, `error` to filter by health. `/?q=<text>` opens the dashboard already filtered.

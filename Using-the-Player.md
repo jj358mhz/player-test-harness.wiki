@@ -4,7 +4,7 @@
 | Control | Notes |
 |---|---|
 | **Preset** | First in the bar. A saved setup (an optional channel, format, engine and version, DRM, delay, ads, Uplynk params, CMCD) that selects its channel if it names one and sets the controls after it; press **Load** after. See *Presets* below. |
-| **Channel or URL** | A synced channel (★ = pinned), a live event, or **Paste a URL…** for anything else. Each account's events come after its channels in their own group, **<account> · Events**, with their phase after the name (`(pre-event)`, `(live)`, `(ended)`). A pasted `.mpd` switches to DASH. |
+| **Channel or URL** | A synced channel (★ = pinned), a live event, or **Paste a URL…** for anything else. Each account's events come after its channels in their own group, **<account> · Events**, with their phase after the name (`(pre-event)` or `(live)`). A pasted `.mpd` switches to DASH. |
 | **Format** | HLS or DASH. Changing it keeps the engine if it plays that format (DASH: Shaka or dash.js; HLS: hls.js, Shaka or Native), otherwise switches to one that does. |
 | **Player engine** | hls.js, Shaka Player or dash.js, any version (see below), or **Native** (the browser's own HLS player; listed only where the browser plays HLS itself, i.e. Safari). |
 | **Ads** | Server-side ad insertion: the ad configuration to sign as `ad=<name>`, from the channel's account's **Ad servers** list, filled by channel sync or by hand (see [[Uplynk Accounts and Channel Sync]]), shown as `name · type`. Starts at **None** (no ads); nothing picks one for you. This load's own `ad.*` params (e.g. `ad.lib=KOR`) go in **Params**, signed on top of the account's defaults. Disabled for pasted URLs and accounts with no names set up. |

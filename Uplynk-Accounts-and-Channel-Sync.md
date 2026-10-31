@@ -36,8 +36,8 @@ The channels API returns **at most 40 channels per request** (`page_size` above 
 Some workspaces run **Live Events** rather than (or as well as) static channels: they're scheduled, go live, end and expire. Tick **Sync live events** on the account form (**Uplynk Accounts → Edit**; off by default) and every sync, manual or automatic, also lists the account's events.
 
 - Read from `GET https://services.uplynk.com/api2/liveevents2/list` with the API key (classic auth; a scoped key isn't used for events). The request's parameters travel inside the signed `msg`, the v2 API way.
-- **Window:** events expected to start from `EVENT_SYNC_PAST_HOURS` ago (default 24) to `EVENT_SYNC_AHEAD_DAYS` ahead (default 7). That covers pre-event, live and recently ended events. An event that started before the window and is still running drops out; raise `EVENT_SYNC_PAST_HOURS` if your events run longer than a day.
-- Events Uplynk marks deleted, or that leave the window, go **inactive** (hidden); pins are kept.
+- **Window:** events expected to start from `EVENT_SYNC_PAST_HOURS` ago (default 24) to `EVENT_SYNC_AHEAD_DAYS` ahead (default 7). That covers pre-event and live events. An event that started before the window and is still running drops out; raise `EVENT_SYNC_PAST_HOURS` if your events run longer than a day.
+- Events Uplynk marks deleted, that have **ended** (an actual stop time, v3.33.1), or that leave the window go **inactive** (hidden); pins are kept.
 - If the event list fails, the channel sync still succeeds and its message says why (`live events not synced: …`). The sync message counts events separately (`events: 2 new, 5 updated, 1 gone`).
 - Unticking the box hides the account's events on the next sync.
 
