@@ -23,7 +23,7 @@ The channels API returns **at most 40 channels per request** (`page_size` above 
 ## Running sync
 - **UI:** Sync per account, or **⟳ Sync all** on the dashboard.
 - **CLI:** `docker exec player-test-harness flask --app app sync-channels [--account <id>]` (exits non-zero on failure).
-- **Automatic:** every `CHANNEL_SYNC_INTERVAL` minutes (default 60; `0` turns it off). An account syncs when its last successful sync, from any of these, is older than the interval; a failed one is retried after 5 minutes. Activity gets an entry only when channels were added or removed or the sync failed ("Auto-sync: …"). The Uplynk Accounts page shows the interval. One app worker runs it; if that worker restarts, another takes over.
+- **Automatic:** every `CHANNEL_SYNC_INTERVAL` minutes (default 60; `0` turns it off). An account syncs when its last successful sync, from any of these, is older than the interval; a failed one is retried after 5 minutes. Activity gets an entry only when channels were added or removed, live events were added, dropped off or went live (v3.34.0), or the sync failed ("Auto-sync: …"). The Uplynk Accounts page shows the interval. One app worker runs it; if that worker restarts, another takes over.
 
 ## Errors
 | Message | Meaning |
@@ -38,7 +38,8 @@ Some workspaces run **Live Events** rather than (or as well as) static channels:
 - Read from `GET https://services.uplynk.com/api2/liveevents2/list` with the API key (classic auth; a scoped key isn't used for events). The request's parameters travel inside the signed `msg`, the v2 API way.
 - **Window:** events expected to start from `EVENT_SYNC_PAST_HOURS` ago (default 24) to `EVENT_SYNC_AHEAD_DAYS` ahead (default 7). That covers pre-event and live events. An event that started before the window and is still running drops out; raise `EVENT_SYNC_PAST_HOURS` if your events run longer than a day.
 - Events Uplynk marks deleted, that have **ended** (an actual stop time, v3.33.1), or that leave the window go **inactive** (hidden); pins are kept.
-- If the event list fails, the channel sync still succeeds and its message says why (`live events not synced: …`). The sync message counts events separately (`events: 2 new, 5 updated, 1 gone`).
+- If the event list fails, the channel sync still succeeds and its message says why (`live events not synced: …`). The sync message counts events separately (`events: 2 new, 5 updated, 1 gone, 1 went live`).
+- Events update with the channel sync, every `CHANNEL_SYNC_INTERVAL` minutes (default 60), so a card can take up to that long to show an event went live or ended; **Sync** updates it now.
 - Unticking the box hides the account's events on the next sync.
 
 Events appear on the dashboard's **Events** tab ([[Channels Dashboard]]) and in the player as their own group ([[Using the Player]]). They play from `https://content.uplynk.com/event/<event id>.mpd` (or `.m3u8`), signed with `ct=e`.
