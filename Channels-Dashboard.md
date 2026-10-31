@@ -2,8 +2,8 @@
 
 The home page lists every active channel, grouped by Uplynk account.
 
-## Channels | Events tabs
-Once any account has **Sync live events** on (see [[Uplynk Accounts and Channel Sync]]), the title becomes two tabs: **Channels** and **Events**, each with its count. **Events** (`/?tab=events`) lists each account's live events, grouped per account like channels, pinned first and then by start time. Filter, chips, collapse, pins, Copy and the batch bar work the same on both tabs.
+## Events page
+Once any account has **Sync live events** on (see [[Uplynk Accounts and Channel Sync]]), the site header shows **Events** after **Channels** (v3.34.1). The Events page (`/events`) is the same dashboard for live events: grouped per account, pinned first and then by start time. Filter, chips, collapse, pins, Copy and the batch bar work the same as on Channels.
 
 Each event card shows:
 - A phase badge: **Pre-event** (blue, not started yet) or **● Live** (magenta, started and not stopped). Hover for Uplynk's own state. Ended events (an actual stop time) drop off at the next sync (v3.33.1).

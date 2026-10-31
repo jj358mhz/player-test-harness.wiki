@@ -42,7 +42,7 @@ Some workspaces run **Live Events** rather than (or as well as) static channels:
 - Events update with the channel sync, every `CHANNEL_SYNC_INTERVAL` minutes (default 60), so a card can take up to that long to show an event went live or ended; **Sync** updates it now.
 - Unticking the box hides the account's events on the next sync.
 
-Events appear on the dashboard's **Events** tab ([[Channels Dashboard]]) and in the player as their own group ([[Using the Player]]). They play from `https://content.uplynk.com/event/<event id>.mpd` (or `.m3u8`), signed with `ct=e`.
+Events appear on the **Events** page in the header menu ([[Channels Dashboard]]) and in the player as their own group ([[Using the Player]]). They play from `https://content.uplynk.com/event/<event id>.mpd` (or `.m3u8`), signed with `ct=e`.
 
 ## Ad servers (SSAI)
 Uplynk inserts ads only when the playback URL names an ad configuration: `ad=<name>` (e.g. `ad=fw2`). Without it there are no ads; a name the workspace doesn't have stops playback.
