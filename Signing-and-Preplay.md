@@ -22,7 +22,7 @@ tc=1&exp=<unix>&rn=<random>&ct=<a|c|e|p>&cid=<guid>   (or eid=<external id>&oid=
 | Event | `/event/<id>.m3u8` |
 
 ## Preplay v2
-For channels and assets (not events: a live event signs its own `/event/<id>` URL, see [[Using the Player]]), Preplay creates a **session** and returns:
+For channels, assets and live events, Preplay creates a **session** and returns the following. Events use `/preplay/event/<id>.json`, which Uplynk serves although its docs don't list it.
 - `playURL` — the session's manifest on a regional zone (e.g. `content-<region>.uplynk.com`),
 - `prefix` — that zone,
 - `sid` — the session ID,

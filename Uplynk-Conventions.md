@@ -34,4 +34,5 @@ When `#UPLYNK-MEDIA0` isn't available (DASH), the player derives the same profil
 
 ## APIs
 - `GET /api/v4/channels` returns at most **40 items per page**; walk `page=1…` until `total_items`.
-- Preplay v2: `/preplay/channel/<id>.json` and `/preplay/<id>.json` (not events); `manifest=` and `rmt=` are part of the signed query.
+- Preplay v2: `/preplay/channel/<id>.json`, `/preplay/<id>.json` and (undocumented) `/preplay/event/<id>.json`; `manifest=` and `rmt=` are part of the signed query. `/event/<id>.json` is not Preplay: it answers with a JSON list of rays.
+- Preplay returns `fairplayCertificateURL` (with `rmt=fps`) only when the workspace has a FairPlay certificate set up. Some Studio DRM workspaces have none, so FairPlay can't play their channels or events.
