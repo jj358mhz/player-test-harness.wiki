@@ -50,7 +50,7 @@ For a LAN/VPN-only host behind Pi-hole or another DNS that intercepts port 53, C
 
 ## Continuous deployment
 - **CI** (`.github/workflows/ci.yml`) on every PR: ruff + pytest, Biome + tsc + Vitest + Vite build, and a Docker image build.
-- **Deploy** (`deploy.yml`) on pushes to `main` and `v*` tags: SSH to the host, `git pull`, `docker compose up -d --build`, prune old images. Runs one at a time. Needs repo secrets `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY`.
+- **Deploy** (`deploy.yml`) on pushes to `main` and `v*` tags: SSH to the host, fetch with time limits and retries, fast-forward to `origin/main` (a diverged checkout fails the deploy), `docker compose up -d --build`, prune old images. Runs one at a time. Needs repo secrets `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY`.
 - **Dependabot** opens weekly npm PRs (player engines grouped separately) and monthly GitHub Actions PRs.
 
 ## Releases
