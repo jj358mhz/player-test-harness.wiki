@@ -4,8 +4,8 @@ The harness is a single Docker container (Flask + gunicorn, SQLite in a volume).
 
 ## Run your own copy
 ```bash
-git clone https://github.com/jj358mhz/player_test_harness.git
-cd player_test_harness
+git clone https://github.com/jj358mhz/player-test-harness.git
+cd player-test-harness
 cp .env.example .env      # set SECRET_KEY, FERNET_KEY, BOOTSTRAP_ADMIN_EMAIL / PASSWORD
 docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
 # → http://localhost:5051

@@ -21,4 +21,4 @@ It's built for one engineer on a LAN or VPN, not for public viewing.
 | Run or deploy your own copy | [[Deployment]] · [[Development]] |
 
 ## Versions
-Releases follow semantic versioning; see the [releases page](https://github.com/jj358mhz/player_test_harness/releases) and `CHANGELOG.md`. The running version is shown next to the title in the app header.
+Releases follow semantic versioning; see the [releases page](https://github.com/jj358mhz/player-test-harness/releases) and `CHANGELOG.md`. The running version is shown next to the title in the app header.
