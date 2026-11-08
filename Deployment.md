@@ -35,6 +35,7 @@ python3 -c 'import base64,os;print(base64.urlsafe_b64encode(os.urandom(32)).deco
 | `CSL_BASE_URL` | csl-slicer-console URL, e.g. `https://csl.example.com`; turns slicer IDs into links (optional). Set the console's `PLAYER_BASE_URL` for links back. |
 | `CSL_API_TOKEN` | Shared secret for the console's settings API; the same value as the console's `PLAYER_API_TOKEN` (v1.17.0+). Turns on the **Slicer wallclock** row (optional). Generate with `python3 -c "import secrets; print(secrets.token_urlsafe(32))"`. |
 | `CSL_API_URL` | Where this container reaches the console (default `CSL_BASE_URL`). On a shared Docker network use the service name, e.g. `http://csl-slicer-console:5000`. |
+| `AUTHENTIK_GATE_SECRET` | Single sign-on behind an Authentik forward-auth gate (v3.36.0+, optional): the secret your reverse proxy adds after Authentik lets a request through. See [Single sign-on with Authentik](#single-sign-on-with-authentik). |
 | `MAX_RECORDING_BYTES` | Largest recording accepted (8 MiB) |
 | `LOG_LEVEL`, `GUNICORN_WORKERS` | Logging and worker count |
 
@@ -47,6 +48,31 @@ player.example.com {
 }
 ```
 For a LAN/VPN-only host behind Pi-hole or another DNS that intercepts port 53, Caddy's own DNS-01 propagation check can read stale answers and time out. `propagation_timeout -1` (not `0`, which means "default") disables it and relies on `propagation_delay`.
+
+## Single sign-on with Authentik
+Optional (v3.36.0+). If Caddy gates the player with Authentik's forward auth, the player can sign you in from Authentik instead of asking for its own password. It signs in the **existing, active** player account whose email matches your Authentik account's email; it never creates accounts.
+
+It only believes the email Authentik passes on (`X-Authentik-Email`) when the request also carries `X-Authentik-Gate` holding `AUTHENTIK_GATE_SECRET`, which only the reverse proxy adds. The proxy must also remove any copies of those headers the browser sent:
+```caddy
+player.example.com {
+    route {
+        request_header -X-Authentik-Email
+        request_header -X-Authentik-Gate
+        reverse_proxy /outpost.goauthentik.io/* authentik-server:9000
+        forward_auth authentik-server:9000 {
+            uri /outpost.goauthentik.io/auth/caddy
+            copy_headers X-Authentik-Email X-Authentik-Username
+        }
+        request_header X-Authentik-Gate {env.AUTHENTIK_GATE_SECRET}
+    }
+    reverse_proxy player-test-harness:5000
+}
+```
+Set the same value in Caddy's environment and the player's `.env` (generate with `python3 -c "import secrets; print(secrets.token_urlsafe(32))"`), then `docker compose up -d` both. In Authentik, the player needs a Proxy provider in **Forward auth (single application)** mode on the outpost Caddy asks.
+
+- **Sign out** in the player also ends your Authentik session (it goes to `/outpost.goauthentik.io/sign_out`). That page crashes with a 502 on Authentik 2025.10.x; it's fixed from 2026.2.
+- An Authentik user with **no matching player account** gets the normal sign-in page with a note, and password sign-in still works.
+- Without `AUTHENTIK_GATE_SECRET`, the headers are ignored and nothing changes.
 
 ## Continuous deployment
 - **CI** (`.github/workflows/ci.yml`) on every PR: ruff + pytest, Biome + tsc + Vitest + Vite build, and a Docker image build.

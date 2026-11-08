@@ -7,6 +7,8 @@ Open the app (for example `https://player.example.com`) and sign in with the adm
 docker exec -it player-test-harness flask --app app set-password you@example.com
 ```
 
+Behind an Authentik forward-auth gate with single sign-on set up (v3.36.0+), there's no second sign-in: once you're signed in to Authentik, the player signs in the account with the same email. See [[Deployment]].
+
 ## 2. Add an Uplynk account
 **Uplynk Accounts → New account**
 
