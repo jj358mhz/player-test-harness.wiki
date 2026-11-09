@@ -22,8 +22,17 @@ The channels API returns **at most 40 channels per request** (`page_size` above 
 
 ## Running sync
 - **UI:** Sync per account, or **⟳ Sync all** on the dashboard.
-- **CLI:** `docker exec player-test-harness flask --app app sync-channels [--account <id>]` (exits non-zero on failure).
+- **CLI:** `docker exec player-test-harness flask --app app sync-channels [--account <label>]` (exits non-zero on failure; skips paused accounts unless named).
 - **Automatic:** every `CHANNEL_SYNC_INTERVAL` minutes (default 60; `0` turns it off). An account syncs when its last successful sync, from any of these, is older than the interval; a failed one is retried after 5 minutes. Activity gets an entry only when channels were added or removed, live events were added, dropped off or went live (v3.34.0), or the sync failed ("Auto-sync: …"). The Uplynk Accounts page shows the interval. One app worker runs it; if that worker restarts, another takes over.
+
+## Pausing an account (v3.37.0)
+**Pause** on the Uplynk Accounts page sets an account aside without deleting it, the same as in the slicer console (v1.22.0). While it's paused:
+- It isn't synced (Sync is greyed out; **Sync all**, the automatic sync and `sync-channels` skip it) and its channels get no health or encryption checks.
+- Its channels and events leave the dashboard, the Events page, the player and compare menus and **Sign**, and the player won't sign a URL for them.
+- The slicer console gets no health badges or **▶ Player** links for its slicers.
+- Presets that name one of its channels keep it, labelled *(paused)*.
+
+Nothing changes in Uplynk, and the account keeps its channels, pins and ad servers, so **Resume** brings everything back; Sync it to pick up changes made meanwhile. Both are logged in Activity.
 
 ## Errors
 | Message | Meaning |
