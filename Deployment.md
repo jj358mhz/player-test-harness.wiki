@@ -18,6 +18,20 @@ python3 -c 'import base64,os;print(base64.urlsafe_b64encode(os.urandom(32)).deco
 ```
 **Back up `FERNET_KEY`.** Without it the stored Uplynk keys can't be decrypted.
 
+Every `docker compose` command for this copy needs both `-f` flags (`stop`, `down` and `logs` too). Without them Compose uses the production file alone, which publishes no port, so `curl http://localhost:5051/health` says *Couldn't connect to server*.
+
+### Linking a local console
+With a [csl-slicer-console](https://github.com/jj358mhz/csl-slicer-console) also running from its local overlay on the same machine (port 5050), set in this `.env`:
+```bash
+CSL_BASE_URL=http://localhost:5050
+CSL_API_URL=http://host.docker.internal:5050
+CSL_API_TOKEN=<token>
+```
+and in the console's `.env` the same token as `PLAYER_API_TOKEN`, with `PLAYER_BASE_URL=http://localhost:5051` and `PLAYER_API_URL=http://host.docker.internal:5051`. Each overlay has its own Docker network, so the apps reach each other through the host's published ports; the overlays map `host.docker.internal` to the host on Linux as well as Docker Desktop (v3.37.1+). Restart both with `up -d` after editing.
+
+### Moving from a `player_test_harness` clone
+Stop the app, back up `.env` and the database (`docker cp player-test-harness:/app/data/player-test-harness.db ~/`), run `down` (never `-v`), rename the folder, `git remote set-url origin https://github.com/jj358mhz/player-test-harness.git`, `git pull`, and start it again. The database volume `player_harness_data` has a fixed name, so it carries over. The README has the full commands.
+
 ## Environment
 | Variable | Purpose |
 |---|---|
@@ -34,7 +48,7 @@ python3 -c 'import base64,os;print(base64.urlsafe_b64encode(os.urandom(32)).deco
 | `EVENT_SYNC_AHEAD_DAYS` | Live events sync window: up to this many days ahead (7) |
 | `CSL_BASE_URL` | csl-slicer-console URL, e.g. `https://csl.example.com`; turns slicer IDs into links (optional). Set the console's `PLAYER_BASE_URL` for links back. |
 | `CSL_API_TOKEN` | Shared secret for the console's settings API; the same value as the console's `PLAYER_API_TOKEN` (v1.17.0+). Turns on the **Slicer wallclock** row (optional). Generate with `python3 -c "import secrets; print(secrets.token_urlsafe(32))"`. |
-| `CSL_API_URL` | Where this container reaches the console (default `CSL_BASE_URL`). On a shared Docker network use the service name, e.g. `http://csl-slicer-console:5000`. |
+| `CSL_API_URL` | Where this container reaches the console (default `CSL_BASE_URL`). On a shared Docker network use the service name, e.g. `http://csl-slicer-console:5000`; with both on one machine from their local overlays, `http://host.docker.internal:5050`. |
 | `AUTHENTIK_GATE_SECRET` | Single sign-on behind an Authentik forward-auth gate (v3.36.0+, optional): the secret your reverse proxy adds after Authentik lets a request through. See [Single sign-on with Authentik](#single-sign-on-with-authentik). |
 | `MAX_RECORDING_BYTES` | Largest recording accepted (8 MiB) |
 | `LOG_LEVEL`, `GUNICORN_WORKERS` | Logging and worker count |
